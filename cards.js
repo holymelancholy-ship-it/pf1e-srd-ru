@@ -14,7 +14,11 @@ function formatDescription(text) {
 }
 
 // --- ГЕНЕРАТОРЫ КАРТОЧЕК ---
-// Теперь мы просто вызываем эти функции и получаем готовый HTML
+
+function formatTranslator(t) {
+    if (Array.isArray(t)) return t.join(', ');
+    return t || 'Никита Иванов'; // По умолчанию
+}
 
 function createFeatCard(f) {
     const title = f.name_ru || f.name_en || 'Без названия';
@@ -33,6 +37,7 @@ function createFeatCard(f) {
 
     return `<div class="feat">
         <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}${normal}${special}
+        <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
     </div>`;
 }
 
@@ -51,6 +56,7 @@ function createTraitCard(f) {
 
     return `<div class="trait">
         <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}
+        <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
     </div>`;
 }
 
@@ -80,5 +86,6 @@ function createSpellCard(f) {
         ${statsHtml}
         <div class="spell-desc">${formatDescription(f.description)}</div>
         ${f.source ? `<div class="source-line"><b>Источник:</b> ${escapeHtml(f.source)}</div>` : ''}
+        <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
     </div>`;
 }
