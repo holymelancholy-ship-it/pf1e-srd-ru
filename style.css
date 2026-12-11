@@ -144,8 +144,8 @@ body {
    3. ОСНОВНОЙ КОНТЕНТ
    ========================================================================== */
 .content {
-    margin-left: 280px; /* Отступ равен ширине сайдбара */
-    padding: 3em 4em;
+    margin-left: 280px;
+    padding: 2em 3em; /* Уменьшили отступы вокруг контента */
     max-width: 1000px;
     flex: 1;
     box-sizing: border-box;
@@ -153,11 +153,48 @@ body {
 
 .content h1 {
     border-bottom: 2px solid #333;
-    padding-bottom: 0.1em; /* Уменьшили отступ от текста до линии */
+    padding-bottom: 0.1em;
     margin-top: 0;
-    margin-bottom: 0.5em; /* Уменьшили отступ от линии до следующего текста */
+    margin-bottom: 0.8em;
     color: #2c3e50;
     line-height: 1.2;
+}
+
+/* --- ГЛОБАЛЬНЫЕ НАСТРОЙКИ ДЛЯ ТЕКСТА --- */
+
+/* Уменьшаем межстрочный интервал для всего текста */
+body {
+    line-height: 1.45; 
+}
+
+/* Делаем плотнее абзацы */
+.content p {
+    margin-top: 0;
+    margin-bottom: 0.7em;
+}
+
+/* Уменьшаем отступы у заголовков внутри текста */
+.content h2 {
+    margin-top: 1.2em;
+    margin-bottom: 0.4em;
+    font-size: 1.4em;
+}
+
+.content h3 {
+    margin-top: 1em;
+    margin-bottom: 0.3em;
+    font-size: 1.2em;
+}
+
+/* Аккуратные списки */
+.content ul, .content ol {
+    margin-top: 0.3em;
+    margin-bottom: 0.8em;
+    padding-left: 1.5em; /* Сдвиг маркеров влево */
+}
+
+.content li {
+    margin-bottom: 0.3em;
 }
 /* ==========================================================================
    4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
