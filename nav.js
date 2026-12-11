@@ -26,10 +26,10 @@ document.addEventListener("DOMContentLoaded", function() {
             </details>
 
             <!-- СОЗДАНИЕ -->
-            <details ${['feats.html', 'traits.html', 'spells.html'].includes(currentPath) ? 'open' : ''}>
+            <details ${['races.html', 'feats.html', 'traits.html', 'spells.html'].includes(currentPath) ? 'open' : ''}>
                 <summary>Создание</summary>
                 <div class="nested-links">
-                    <a href="#">Народы</a>
+                    <a href="races.html" ${activeClass('races.html')}>Народы</a>
                     <a href="#">Классы</a>
                     <a href="#">Архетипы</a>
                     <a href="#">Навыки</a>
