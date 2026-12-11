@@ -13,7 +13,17 @@ document.addEventListener("DOMContentLoaded", function() {
             <a href="index.html" ${activeClass('index.html')}>Главная</a>
 
             <!-- СПИСОК КНИГ -->
-            <a href="books.html" ${activeClass('books.html')}>Список книг</a>
+            <details ${currentPath === 'category.html' ? 'open' : ''}>
+                <summary>Список книг</summary>
+                <div class="nested-links">
+                    <a href="category.html?type=Pathfinder RPG">Pathfinder RPG</a>
+                    <a href="category.html?type=Player Companion">Player Companion</a>
+                    <a href="category.html?type=Campaign Setting">Campaign Setting</a>
+                    <a href="category.html?type=Adventure Path">Adventure Path</a>
+                    <a href="category.html?type=Modules">Modules</a>
+                    <a href="category.html?type=Pathfinder Society">Pathfinder Society</a>
+                </div>
+            </details>
 
             <!-- СОЗДАНИЕ -->
             <details ${['feats.html', 'traits.html', 'spells.html'].includes(currentPath) ? 'open' : ''}>
