@@ -16,8 +16,10 @@ function formatDescription(text) {
 // --- ГЕНЕРАТОРЫ КАРТОЧЕК ---
 
 function formatTranslator(t) {
-    if (Array.isArray(t)) return t.join(', ');
-    return t || 'Никита Иванов'; // По умолчанию
+    if (!t) return 'Не установлен';
+    if (Array.isArray(t) && t.length > 0) return t.join(', ');
+    if (typeof t === 'string' && t.trim() !== '') return t;
+    return 'Не установлен';
 }
 
 function createFeatCard(f) {
