@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Штрихи — Pathfinder 1e</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; padding: 0 1em; color: #222; }
+        h1 { border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+        nav { margin-bottom: 1.5em; }
+        nav a { color: #0645ad; text-decoration: none; margin-right: 0.5em; }
+        nav a:hover { text-decoration: underline; }
+        #search { width: 100%; padding: 0.6em; font-size: 1em; margin-bottom: 0.5em; box-sizing: border-box; }
+        #count { color: #666; font-size: 0.9em; margin-bottom: 1em; }
+        .feat { border: 1px solid #ccc; border-radius: 6px; padding: 1em 1.2em; margin-bottom: 1em; }
+        .feat h2 { margin: 0 0 0.2em; font-size: 1.25em; }
+        .feat .name-en { color: #555; font-style: italic; font-size: 0.95em; margin-bottom: 0.4em; }
+        .feat .meta { color: #666; font-size: 0.9em; margin-bottom: 0.8em; }
+        .feat .meta span { margin-right: 1em; }
+        .feat .label { font-weight: bold; color: #333; }
+        .feat p { margin: 0.4em 0; line-height: 1.4; }
+        .error { color: #b00; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Главная</a> |
+        <a href="feats.html">Штрихи</a> |
+        <a href="license.html">Лицензия OGL</a>
+    </nav>
+
+    <h1>Штрихи</h1>
+    <input type="text" id="search" placeholder="Поиск по названию, описанию или источнику...">
+    <div id="count"></div>
+    <div id="list" class="error">Загрузка...</div>
+
+    <script>
+        const listEl = document.getElementById('list');
+        const searchEl = document.getElementById('search');
+        const countEl = document.getElementById('count');
+        let feats = [];
+
+        function escapeHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function render(filter = '') {
+            const q = filter.trim().toLowerCase();
+            const shown = q
+                ? feats.filter(f =>
+                    (f.name_ru || '').toLowerCase().includes(q) ||
+                    (f.name_en || '').toLowerCase().includes(q) ||
+                    (f.description || '').toLowerCase().includes(q) ||
+                    (f.benefit || '').toLowerCase().includes(q) ||
+                    (f.source || '').toLowerCase().includes(q) ||
+                    (f.type || '').toLowerCase().includes(q)
+                  )
+                : feats;
+
+            countEl.textContent = `Показано: ${shown.length} из ${feats.length}`;
+
+            if (shown.length === 0) {
+                listEl.innerHTML = '<p>Ничего не найдено.</p>';
+                return;
+            }
+
+            listEl.innerHTML = shown.map(f => {
+                const title = f.name_ru || f.name_en || 'Без названия';
+                const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
+
+                const metaParts = [];
+                if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
+                if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
+                const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
+
+                const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
+                const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
+                const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
+                const normal = f.normal ? `<p><span class="label">Обычно:</span> ${escapeHtml(f.normal)}</p>` : '';
+                const special = f.special ? `<p><span class="label">Особое:</span> ${escapeHtml(f.special)}</p>` : '';
+
+                return `<div class="feat">
+                    <h2>${escapeHtml(title)}</h2>
+                    ${nameEn}
+                    ${meta}
+                    ${prereq}
+                    ${desc}
+                    ${benefit}
+                    ${normal}
+                    ${special}
+                </div>`;
+            }).join('');
+        }
+
+        fetch('data/traits.json')
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status + ' — проверьте, что data/feats.json существует');
+                return r.json();
+            })
+            .then(data => {
+                // Поддерживаем и массив, и одиночный объект, и объект-словарь
+                if (Array.isArray(data)) {
+                    feats = data;
+                } else if (data && typeof data === 'object' && data.name_ru) {
+                    feats = [data];
+                } else if (data && typeof data === 'object') {
+                    feats = Object.values(data);
+                } else {
+                    throw new Error('Неожиданный формат JSON');
+                }
+                render();
+            })
+            .catch(err => {
+                listEl.textContent = 'Не удалось загрузить feats.json: ' + err.message;
+            });
+
+        searchEl.addEventListener('input', e => render(e.target.value));
+    </script>
+</body>
+</html>
