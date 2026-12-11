@@ -16,23 +16,21 @@
         <div id="list" class="error">Загрузка...</div>
     </div>
 
+    <!-- Скрипт меню -->
     <script src="nav.js"></script>
+    <!-- Подключаем общий генератор карточек -->
+    <script src="cards.js"></script>
 
     <script>
         const listEl = document.getElementById('list');
         const searchEl = document.getElementById('search');
         const countEl = document.getElementById('count');
-        let traits = []; // Переименовали переменную для удобства
-
-        function escapeHtml(s) {
-            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
+        let traits = [];
 
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
-            const shown = q
+            
+            const filteredItems = q
                 ? traits.filter(f =>
                     (f.name_ru || '').toLowerCase().includes(q) ||
                     (f.name_en || '').toLowerCase().includes(q) ||
@@ -43,54 +41,25 @@
                   )
                 : traits;
 
-            countEl.textContent = `Показано: ${shown.length} из ${traits.length}`;
+            countEl.textContent = `Показано: ${filteredItems.length} из ${traits.length}`;
 
-            if (shown.length === 0) {
+            if (filteredItems.length === 0) {
                 listEl.innerHTML = '<p>Ничего не найдено.</p>';
                 return;
             }
 
-            listEl.innerHTML = shown.map(f => {
-                const title = f.name_ru || f.name_en || 'Без названия';
-                const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-
-                const metaParts = [];
-                if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
-                if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
-                const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
-
-                const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
-                const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
-                const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
-                
-                // В штрихах обычно нет normal и special, но код на всякий случай их поддерживает
-                const normal = f.normal ? `<p><span class="label">Обычно:</span> ${escapeHtml(f.normal)}</p>` : '';
-                const special = f.special ? `<p><span class="label">Особое:</span> ${escapeHtml(f.special)}</p>` : '';
-
-                return `<div class="feat">
-                    <h2>${escapeHtml(title)}</h2>
-                    ${nameEn}
-                    ${meta}
-                    ${prereq}
-                    ${desc}
-                    ${benefit}
-                    ${normal}
-                    ${special}
-                </div>`;
-            }).join('');
+            // Вызываем функцию из cards.js
+            listEl.innerHTML = filteredItems.map(createTraitCard).join('');
+            listEl.classList.remove('error');
         }
 
-        // ВАЖНО: Здесь мы загружаем traits.json
         fetch('data/traits.json')
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
             })
             .then(data => {
-                if (Array.isArray(data)) traits = data;
-                else if (data && typeof data === 'object' && data.name_ru) traits = [data];
-                else if (data && typeof data === 'object') traits = Object.values(data);
-                else throw new Error('Неожиданный формат JSON');
+                traits = Array.isArray(data) ? data : Object.values(data);
                 render();
             })
             .catch(err => {
