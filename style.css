@@ -166,3 +166,29 @@ body {
     margin-bottom: 1em;
 }
 .error { color: #b00; }
+/* Стили для вложенных details в меню */
+.side-nav details details {
+    margin-left: 15px; /* Отступ для вложенных категорий */
+    border-left: 1px solid #34495e; /* Визуальное отделение */
+    padding-left: 5px;
+}
+
+.side-nav details details summary {
+    font-size: 0.9em; /* Чуть меньший шрифт для подкатегорий */
+    padding: 8px 10px;
+}
+
+.side-nav details details a {
+    padding-left: 20px; /* Дополнительный отступ для ссылок внутри подкатегорий */
+    font-size: 0.9em;
+}
+
+/* Стиль для заглушек (ссылки без href) */
+.side-nav a[href="#"] {
+    color: #7f8c8d;
+    cursor: default;
+}
+.side-nav a[href="#"]:hover {
+    background: transparent;
+    color: #7f8c8d;
+}
