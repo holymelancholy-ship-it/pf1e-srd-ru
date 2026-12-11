@@ -5,24 +5,35 @@
     <title>Народы — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Выравнивание текста по ширине с переносами */
+        /* Убираем огромный отступ после заголовка H1 и делаем полосу ближе к тексту */
+        .content h1 {
+            margin-bottom: 0.3em;
+            padding-bottom: 0.2em;
+            border-bottom-width: 1px; /* Сделал полосу чуть тоньше, как в книгах */
+        }
+
+        /* Настройки текста */
         .intro-text {
-            line-height: 1.7;
+            line-height: 1.5; /* Чуть плотнее межстрочный интервал */
             color: #333;
-            margin-bottom: 2.5em;
+            margin-top: 1em; /* Отступ от полосы до текста */
+            margin-bottom: 2em;
             text-align: justify;
             text-justify: inter-word;
-            hyphens: auto; /* Автоматические переносы слов, чтобы убрать дыры */
+            hyphens: auto;
         }
+
+        /* Каждый новый абзац с красной строкой, без разрывов между ними */
         .intro-text p {
             margin-top: 0;
-            margin-bottom: 1em;
+            margin-bottom: 0; /* Убираем разрыв между абзацами */
+            text-indent: 1.5em; /* Красная строка (отступ первой строки) */
         }
 
         /* Компактная сетка */
         .race-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Уменьшили ширину карточек */
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 10px;
             margin-top: 20px;
         }
@@ -47,9 +58,9 @@
             font-weight: 600;
             font-size: 0.95em;
             color: #2c3e50;
-            white-space: nowrap; /* Запрещаем перенос названия на новую строку */
+            white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis; /* Если название слишком длинное, будет троеточие... */
+            text-overflow: ellipsis;
         }
         .race-abbr {
             background: #2c3e50;
@@ -62,9 +73,10 @@
             margin-left: 8px;
         }
         
-        /* Фикс отступа заголовка */
-        .content h1 {
-            margin-bottom: 1em;
+        /* Отступ перед списком народов */
+        .content h2 {
+            margin-top: 2em;
+            margin-bottom: 0.5em;
         }
     </style>
 </head>
@@ -120,7 +132,6 @@
                 return;
             }
 
-            // Отрисовываем БЕЗ английского названия
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
