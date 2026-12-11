@@ -1,0 +1,112 @@
+/* Общие настройки */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    color: #222;
+    line-height: 1.5;
+    display: flex; /* Делаем flex-контейнер, чтобы сайдбар был слева */
+}
+
+/* Стили для левой панели */
+#sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed; /* Фиксируем панель, чтобы она не скроллилась */
+    top: 0;
+    left: 0;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Расстояние между ссылками */
+}
+
+#sidebar h2 {
+    color: #ecf0f1;
+    margin-top: 0;
+    font-size: 1.3em;
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 10px;
+}
+
+#sidebar a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+#sidebar a:hover {
+    background: #34495e;
+    color: white;
+}
+
+/* Стили для основного контента справа */
+.content {
+    margin-left: 260px; /* Отступ равен ширине сайдбара */
+    padding: 2em;
+    max-width: 900px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* Стили для карточек (Черты и Штрихи) */
+.feat, .trait {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 1em 1.2em;
+    margin-bottom: 1em;
+    background: #fafafa;
+}
+
+.feat h2, .trait h2 {
+    margin: 0 0 0.2em;
+    font-size: 1.25em;
+}
+
+.name-en {
+    color: #555;
+    font-style: italic;
+    font-size: 0.95em;
+    margin-bottom: 0.4em;
+}
+
+.meta {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 0.8em;
+}
+
+.meta span {
+    margin-right: 1em;
+}
+
+.label {
+    font-weight: bold;
+    color: #333;
+}
+
+.feat p, .trait p {
+    margin: 0.4em 0;
+}
+
+/* Поле поиска */
+#search {
+    width: 100%;
+    padding: 0.8em;
+    font-size: 1em;
+    margin-bottom: 1em;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#count {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 1em;
+}
+.error { color: #b00; }
