@@ -5,76 +5,63 @@
     <title>Народы — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* --- Локальные стили только для страницы народов --- */
-        
         /* Вводный текст */
         .intro-text {
             line-height: 1.5;
             color: #333;
-            margin-top: 0.5em; /* Небольшой отступ от заголовка */
-            margin-bottom: 1.5em;
-            text-align: justify; /* Выравнивание по ширине */
-            text-justify: inter-word;
-            hyphens: auto; /* Автоматические переносы */
+            margin-top: 0; 
+            margin-bottom: 1.2em; /* Только небольшой отступ перед списком */
+            text-align: justify;
+            hyphens: auto;
         }
 
-        /* Красная строка для каждого абзаца, без отступов между ними */
+        /* Красная строка, без разрывов */
         .intro-text p {
-            margin-top: 0;
-            margin-bottom: 0;
-            text-indent: 1.5em; 
+            margin: 0;
+            text-indent: 1.5em;
         }
 
-        /* Компактная сетка для плашек */
-        .race-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
+        /* Выравнивание плашек по ширине текста (Flexbox) */
+        .race-list {
+            display: flex;
+            flex-wrap: wrap; /* Разрешаем перенос на новую строку */
+            gap: 8px; /* Расстояние между плашками */
         }
 
-        /* Сами плашки */
+        /* Плашки */
         .race-item {
             background: #f8f9fa;
             border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 10px 12px;
-            display: flex;
-            justify-content: space-between;
+            padding: 6px 10px; /* Сделали плашки компактнее */
+            display: inline-flex;
             align-items: center;
+            justify-content: space-between;
             transition: 0.2s;
         }
         
         .race-item:hover {
             border-color: #2980b9;
             background: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .race-name {
             font-weight: 600;
-            font-size: 0.95em;
+            font-size: 0.9em;
             color: #2c3e50;
-            white-space: nowrap; /* Запрет переноса названия */
-            overflow: hidden;
-            text-overflow: ellipsis; /* Троеточие, если не влезает */
+            white-space: nowrap; 
         }
 
         .race-abbr {
             background: #2c3e50;
             color: white;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-radius: 4px;
-            font-size: 0.75em;
+            font-size: 0.7em;
             font-weight: bold;
             flex-shrink: 0;
             margin-left: 8px;
-        }
-        
-        /* Отступ перед заголовком "Список народов" */
-        .content h2 {
-            margin-top: 1.5em;
-            margin-bottom: 0.5em;
         }
     </style>
 </head>
@@ -98,10 +85,13 @@
         </div>
 
         <h2>Список народов</h2>
-        <input type="text" id="search" placeholder="Поиск по названию...">
-        <div id="count" style="margin-bottom: 1em; color: #666; font-size: 0.9em;"></div>
         
-        <div id="list" class="race-grid">
+        <!-- Поиск и счетчик -->
+        <input type="text" id="search" placeholder="Поиск по названию...">
+        <div id="count" style="font-size: 0.85em; color: #777; margin-bottom: 10px;">Показано: 0</div>
+        
+        <!-- Список плашек -->
+        <div id="list" class="race-list">
             <p>Загрузка...</p>
         </div>
     </div>
@@ -133,7 +123,6 @@
                 return;
             }
 
-            // Выводим только русское название и бейдж
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
@@ -153,7 +142,6 @@
             .then(data => {
                 races = Array.isArray(data) ? data : Object.values(data);
                 render();
-                listEl.classList.remove('error');
             })
             .catch(err => {
                 listEl.innerHTML = 'Не удалось загрузить races.json: ' + err.message;
