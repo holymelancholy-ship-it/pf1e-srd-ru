@@ -197,36 +197,6 @@ body {
     margin-bottom: 1em;
 }
 /* ==========================================================================
-   4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
-   ========================================================================== */
-#search {
-    width: 100%;
-    padding: 0.8em 1em;
-    font-size: 1em;
-    margin-bottom: 1em;
-    box-sizing: border-box;
-    border: 2px solid #ccc;
-    border-radius: 6px;
-    transition: border-color 0.2s;
-}
-
-#search:focus {
-    border-color: #2980b9;
-    outline: none;
-}
-
-#count {
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 1.5em;
-}
-
-.error {
-    color: #b00;
-    font-weight: bold;
-}
-
-/* ==========================================================================
    5. КАРТОЧКИ (ЧЕРТЫ И ШТРИХИ)
    ========================================================================== */
 .feat, .trait {
