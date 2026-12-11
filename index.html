@@ -3,14 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Переводы Pathfinder 1e</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-    <nav>
-    <a href="index.html">Главная</a> |
-    <a href="feats.html">Черты</a> |
-    <a href="license.html">Лицензия OGL</a>
-</nav>
 <body>
-    <h1>Добро пожаловать на сайт переводов Pathfinder 1e!</h1>
-    <p>Здесь скоро появятся правила, классы и заклинания.</p>
+
+    <!-- Левая панель -->
+    <div id="sidebar"></div>
+
+    <!-- Основной контент -->
+    <div class="content">
+        <h1>Добро пожаловать на сайт переводов Pathfinder 1e!</h1>
+        <p>Здесь собраны переведённые на русский язык материалы для настольной ролевой игры Pathfinder (Первая редакция).</p>
+        
+        <!-- Плитки для перехода в разделы -->
+        <div class="menu-grid">
+            <a href="feats.html" class="card">
+                <h2>Черты</h2>
+                <p>Боевые, общие и метамагические черты для ваших персонажей.</p>
+            </a>
+
+            <a href="traits.html" class="card">
+                <h2>Штрихи</h2>
+                <p>Штрихи регионов, рас, религий и социальных групп.</p>
+            </a>
+            
+            <!-- В будущем сюда можно добавить карточку для Заклинаний или Классов -->
+        </div>
+    </div>
+
+    <!-- Подключаем скрипт меню -->
+    <script src="nav.js"></script>
 </body>
 </html>
