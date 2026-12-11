@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Народы — Pathfinder 1e</title>
+    <title>Народ — Pathfinder 1e</title>
+    <!-- Подключаем общие стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,111 +12,104 @@
     <div id="sidebar"></div>
 
     <!-- Основной контент -->
-    <div class="content">
-        <h1>Народы</h1>
-        
-        <!-- Вводный текст (класс article-text делает красную строку и выравнивание) -->
-        <div class="article-text">
-            <p>Народы в ролевой игре Pathfinder — от крепких дварфов до благородных эльфов — это пестрая смесь культур, нравов, обличий и размеров. Следующий шаг в создании вашего персонажа после определения значения базовых характеристик — выбор народа, к которому он относится.</p>
-            <p>Выбор народа, к которому относится ваш персонаж, — одно из важнейших решений, принимаемых вами при его создании. По мере роста могущества персонажа вы можете разнообразить его способности, добавляя уровни новых классов, дополнительные черты и умения. Но изменить народ, к которому относится герой, вы не сможете (если только в ход не пойдет какая-нибудь необычная магия вроде реинкарнации).</p>
-            <p>У каждого народа есть одна или несколько ролей, которые им наиболее подходят. Из дварфов, например, получаются куда лучшие бойцы, чем колдуны, а полурослики намного хуже полуорков смотрятся в качестве варваров. При выборе происхождения своего героя учитывайте достоинства и недостатки каждого из вариантов.</p>
-            <p>Хотя игра за персонажа с неожиданным сочетанием народа и класса может показаться интересной, будет совсем не весело набрать пару-тройку уровней и лишь потом сообразить, что герою стоило бы иметь совсем другое происхождение. Все народы представлены одним и тем же образом. Рассказ начинается с общей характеристики народа и его роли в игровом мире. Далее следует описание внешности и физических данных его типичного представителя, краткий обзор общественного уклада и несколько слов о взаимоотношениях этого народа с остальными.</p>
-            <p>Хотя выбор народа не обязывает вашего героя выбирать определенную религию или мировоззрение, в описании приводятся типичные для этой культуры варианты. Далее кратко рассматриваются причины, по которым представитель этого народа мог выбрать вместо обыденного существования полную невзгод и опасностей жизнь искателя приключений. В заключение мы приводим несколько примеров мужских и женских имен, типичных для народа.</p>
-            <p>Каждый из описанных народов имеет свой набор особых способностей и модификаторов, которые применяются ко всем его представителям. Это так называемые особенности народа. Каждый народ также имеет набор модификаторов к значениям характеристик, полученных на предыдущем этапе создания вашего героя. Эти модификаторы могут опустить значение характеристики ниже 3 и поднять выше 18, но постарайтесь избегать слишком низких значений: нет более верного способа обеспечить персонажу скорую смерть, чем дать ему Выносливость 3, и нет более быстрого способа довести себя и окружающих до исступления, чем дать ему Харизму 3.</p>
-        </div>
-
-        <h2>Список народов</h2>
-        
-        <!-- Поиск и счетчик -->
-        <input type="text" id="search" placeholder="Поиск по названию...">
-        <div id="count">Показано: 0</div>
-        
-        <!-- Список плашек -->
-        <div id="list" class="race-list">
-            <p>Загрузка...</p>
-        </div>
+    <div class="content" id="race-content">
+        <p>Загрузка...</p>
     </div>
 
     <!-- Скрипт меню -->
     <script src="nav.js"></script>
 
-    <!-- Скрипт загрузки данных -->
+    <!-- Скрипт загрузки данных народа -->
     <script>
-        const listEl = document.getElementById('list');
-        const searchEl = document.getElementById('search');
-        const countEl = document.getElementById('count');
-        let races = [];
+        const urlParams = new URLSearchParams(window.location.search);
+        const raceId = urlParams.get('race');
+        const contentEl = document.getElementById('race-content');
 
-        // Словарь: Русское название -> Имя файла в папке data/races/ (без .json)
-        const availableRaces = {
-            // Core Rulebook (CR)
-            "Дварф": "dwarf",
-            "Эльф": "elf",
-            "Гном": "gnome",
-            "Полурослик": "halfling",
-            "Полуэльф": "halfElf",
-            "Полуорк": "halfOrc",
-            "Человек": "human",
-            
-            // Дополнительные расы
-            "Дампир": "dhampir",
-            "Подменыш": "changeling",
-            "Ваянг": "wayang",
-            "Кобольд": "kobold",
-            "Глубинный гибрид": "deepOneHybrid",
-            "Самсаран": "samsaran"
-        };
+        if (raceId) {
+            fetch(`data/races/${raceId}.json`)
+                .then(r => {
+                    if (!r.ok) throw new Error('Файл народа не найден (HTTP ' + r.status + ')');
+                    return r.json();
+                })
+                .then(race => {
+                    // 1. Блок лора (используем article-text для красной строки и выравнивания)
+                    let loreHtml = `
+                        <div class="article-text">
+                            <h3>Описание</h3><p>${race.description || ''}</p>
+                            <h3>Общество</h3><p>${race.society || ''}</p>
+                            <h3>Отношения</h3><p>${race.relations || ''}</p>
+                            <h3>Мировоззрение и религия</h3><p>${race.alignment_religion || ''}</p>
+                            <h3>Приключения</h3><p>${race.adventures || ''}</p>
+                        </div>
+                    `;
 
-        function render(filter = '') {
-            const q = filter.trim().toLowerCase();
-            
-            const filteredItems = q
-                ? races.filter(f =>
-                    (f.name_ru || '').toLowerCase().includes(q) ||
-                    (f.name_en || '').toLowerCase().includes(q) ||
-                    (f.source || '').toLowerCase().includes(q)
-                  )
-                : races;
+                    // 2. Блок с именами (показываем, только если они есть в JSON)
+                    let namesHtml = '';
+                    if (race.names_male || race.names_female) {
+                        namesHtml = `
+                            <div class="names-block">
+                                ${race.names_male ? `<p><b>Примеры мужских имен:</b> ${race.names_male}</p>` : ''}
+                                ${race.names_female ? `<p><b>Примеры женских имен:</b> ${race.names_female}</p>` : ''}
+                            </div>
+                        `;
+                    }
 
-            countEl.textContent = `Показано: ${filteredItems.length} из ${races.length}`;
+                    // 3. Стандартные расовые черты
+                    let traitsHtml = (race.traits_standard || []).map(t => `
+                        <div class="trait-item">
+                            <b>${t.name_ru}</b>${t.name_en ? ` <span class="name-en">(${t.name_en})</span>` : ''}${t.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${t.source}</span>` : ''}: ${t.desc}
+                        </div>
+                    `).join('');
 
-            if (filteredItems.length === 0) {
-                listEl.innerHTML = '<p>Ничего не найдено.</p>';
-                return;
-            }
+                    // 4. Альтернативные расовые черты
+                    let altTraitsHtml = (race.traits_alternate || []).map(t => `
+                        <div class="trait-item">
+                            <b>${t.name_ru}</b>${t.name_en ? ` <span class="name-en">(${t.name_en})</span>` : ''}${t.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${t.source}</span>` : ''}: ${t.desc}
+                        </div>
+                    `).join('');
 
-            listEl.innerHTML = filteredItems.map(f => {
-                const title = f.name_ru || f.name_en || 'Без названия';
-                const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
-                
-                let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
-                
-                // Если название расы есть в нашем словаре — делаем её ссылкой
-                if (availableRaces[title]) {
-                    return `<a href="race.html?race=${availableRaces[title]}" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
-                }
+                    // 5. Предпочитаемые классы
+                    let favoredHtml = (race.favored_class_options || []).map(fc => `
+                        <div class="trait-item">
+                            <b>${fc.class}</b>${fc.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${fc.source}</span>` : ''}: ${fc.bonus}
+                        </div>
+                    `).join('');
 
-                // Если файла с описанием еще нет, выводим просто как текст (некликабельно)
-                return `<div class="race-item">${innerHtml}</div>`;
-            }).join('');
+                    // 6. Роли классов (Авантюристы)
+                    let rolesHtml = (race.class_roles || []).map(cr => `
+                        <div class="class-role-item">
+                            <b>${cr.class}</b>${cr.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${cr.source}</span>` : ''}: ${cr.desc}
+                        </div>
+                    `).join('');
+
+                    // Собираем всю страницу
+                    contentEl.innerHTML = `
+                        <div class="race-header">
+                            <h1>${race.name_ru} <span class="race-name-en">(${race.name_en})</span> <span class="source-badge">${race.source}</span></h1>
+                        </div>
+                        ${race.intro ? `<div class="race-intro">${race.intro}</div>` : ''}
+
+                        ${loreHtml}
+                        ${namesHtml}
+
+                        ${traitsHtml ? `<h2>Штрихи народа</h2><div>${traitsHtml}</div>` : ''}
+
+                        ${altTraitsHtml ? `<h2>Альтернативные штрихи народа</h2><div>${altTraitsHtml}</div>` : ''}
+
+                        ${favoredHtml ? `<h2>Предпочитаемые классы</h2><div>${favoredHtml}</div>` : ''}
+
+                        ${rolesHtml ? `<h2>Авантюристы</h2><div class="class-roles-list">${rolesHtml}</div>` : ''}
+                    `;
+                    
+                    // Меняем заголовок вкладки браузера
+                    document.title = `${race.name_ru} — Pathfinder 1e`;
+                })
+                .catch(err => {
+                    contentEl.innerHTML = `<h1>Ошибка</h1><p class="error">${err.message}</p>`;
+                });
+        } else {
+            contentEl.innerHTML = '<h1>Народ не выбран</h1><p>Вернитесь на страницу <a href="races.html">Народов</a> и выберите расу.</p>';
         }
-
-        // Загружаем список всех рас
-        fetch('data/races.json')
-            .then(r => {
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                return r.json();
-            })
-            .then(data => {
-                races = Array.isArray(data) ? data : Object.values(data);
-                render();
-            })
-            .catch(err => {
-                listEl.innerHTML = `<p class="error">Не удалось загрузить data/races.json.<br>Ошибка: ${err.message}</p>`;
-            });
-
-        // Обработка поиска
-        searchEl.addEventListener('input', e => render(e.target.value));
     </script>
 </body>
 </html>
