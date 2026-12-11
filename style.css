@@ -179,17 +179,17 @@ body {
     color: #2980b9;
 }
 
-/* Базовый абзац (без красной строки, для карточек) */
+/* Базовый абзац (для карточек и обычного текста) */
 .content p {
     margin-top: 0;
-    margin-bottom: 0.5em;
-    line-height: 1.45;
+    margin-bottom: 0.3em !important; /* Убираем огромные отступы браузера */
+    line-height: 1.4;
 }
 
 /* СПЕЦИАЛЬНЫЙ КЛАСС ДЛЯ КНИЖНОГО ТЕКСТА (с красной строкой) */
 .article-text p {
-    margin-top: 0;
-    margin-bottom: 0;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important; /* В книжном тексте абзацы идут вплотную */
     text-align: justify;
     hyphens: auto;
     text-indent: 1.5em; /* Красная строка */
