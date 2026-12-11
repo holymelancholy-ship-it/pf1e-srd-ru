@@ -145,8 +145,8 @@ body {
    ========================================================================== */
 .content {
     margin-left: 280px;
-    padding: 2em 3em; /* Уменьшили отступы вокруг контента */
-    max-width: 1000px;
+    padding: 1.5em 3em;
+    max-width: 1300px; /* УВЕЛИЧИЛИ ШИРИНУ на ~30% (было 1000px) */
     flex: 1;
     box-sizing: border-box;
 }
@@ -155,46 +155,46 @@ body {
     border-bottom: 2px solid #333;
     padding-bottom: 0.1em;
     margin-top: 0;
-    margin-bottom: 0.8em;
+    margin-bottom: 0.6em; /* Уменьшили отступ под заголовком */
     color: #2c3e50;
     line-height: 1.2;
+    font-size: 2em;
 }
 
-/* --- ГЛОБАЛЬНЫЕ НАСТРОЙКИ ДЛЯ ТЕКСТА --- */
-
-/* Уменьшаем межстрочный интервал для всего текста */
-body {
-    line-height: 1.45; 
-}
-
-/* Делаем плотнее абзацы */
-.content p {
-    margin-top: 0;
-    margin-bottom: 0.7em;
-}
-
-/* Уменьшаем отступы у заголовков внутри текста */
 .content h2 {
-    margin-top: 1.2em;
+    margin-top: 1em; /* Уменьшили отступ над H2 */
     margin-bottom: 0.4em;
     font-size: 1.4em;
 }
 
-.content h3 {
-    margin-top: 1em;
-    margin-bottom: 0.3em;
-    font-size: 1.2em;
+.content p {
+    margin-top: 0;
+    margin-bottom: 0.5em;
 }
 
-/* Аккуратные списки */
-.content ul, .content ol {
-    margin-top: 0.3em;
-    margin-bottom: 0.8em;
-    padding-left: 1.5em; /* Сдвиг маркеров влево */
+/* ==========================================================================
+   4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
+   ========================================================================== */
+#search {
+    width: 100%;
+    padding: 0.5em 1em; /* Сделали поиск тоньше */
+    font-size: 0.95em;
+    margin-bottom: 0.5em; /* Уменьшили пустоту под поиском */
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.2s;
 }
 
-.content li {
-    margin-bottom: 0.3em;
+#search:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+#count {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 1em;
 }
 /* ==========================================================================
    4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
