@@ -30,9 +30,15 @@
     <script src="cards.js"></script>
 
     <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const bookName = urlParams.get('book');
-        document.getElementById('book-title').textContent = bookName || "Книга не выбрана";
+              const urlParams = new URLSearchParams(window.location.search);
+        const bookName = urlParams.get('book'); // Английское название (для фильтрации)
+        const nameRu = urlParams.get('name_ru'); // Русское название
+        
+        let displayTitle = bookName;
+        if (nameRu && nameRu.trim() !== '') {
+            displayTitle = `${nameRu} (${bookName})`;
+        }
+        document.getElementById('book-title').textContent = displayTitle || "Книга не выбрана";
 
         const listEl = document.getElementById('list');
         const tabsEl = document.getElementById('tabs');
