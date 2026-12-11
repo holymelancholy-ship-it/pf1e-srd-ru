@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категория книг — Pathfinder 1e</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar"></div>
+
+    <div class="content">
+        <h1 id="page-title">Загрузка...</h1>
+        
+        <!-- Сюда будут выводиться карточки книг -->
+        <div id="book-list" class="menu-grid"></div>
+    </div>
+
+    <script src="nav.js"></script>
+
+    <script>
+        // Здесь мы храним базу книг по категориям
+        // Вы можете дополнять этот список по мере необходимости
+        const booksDB = {
+            "Pathfinder RPG": [
+                { title: "Core Rulebook", name_ru: "Основная книга правил" },
+                { title: "Bestiary", name_ru: "Бестиарий 1" }
+            ],
+            "Player Companion": [
+                { title: "Blood of the Coven", name_ru: "Кровь ковена" },
+                { title: "Knights of the Inner Sea", name_ru: "Рыцари Внутреннего моря" },
+                { title: "Varisia, Birthplace of Legends", name_ru: "Варисия, Родина легенд" },
+                { title: "Weapon Master's Handbook", name_ru: "Справочник мастера оружия" }
+            ],
+            "Campaign Setting": [
+                { title: "Book of the Damned, Vol. 1", name_ru: "Книга Проклятых, Том 1" },
+                { title: "Book of the Damned, Vol. 2", name_ru: "Книга Проклятых, Том 2" },
+                { title: "Book of the Damned, Vol. 3", name_ru: "Книга Проклятых, Том 3" },
+                { title: "Chronicle of the Righteous", name_ru: "Хроники Праведников" },
+                { title: "Inner Sea Gods", name_ru: "Боги Внутреннего моря" }
+            ]
+        };
+
+        // Получаем параметр из URL (например, ?type=Player Companion)
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryType = urlParams.get('type');
+
+        const pageTitle = document.getElementById('page-title');
+        const bookListEl = document.getElementById('book-list');
+
+        if (categoryType && booksDB[categoryType]) {
+            pageTitle.textContent = categoryType;
+            
+            // Отрисовываем карточки книг
+            bookListEl.innerHTML = booksDB[categoryType].map(book => `
+                <a href="book.html?book=${encodeURIComponent(book.title)}" class="card">
+                    <h2>${book.name_ru}</h2>
+                    <p style="font-size: 0.85em; font-style: italic;">${book.title}</p>
+                </a>
+            `).join('');
+        } else {
+            pageTitle.textContent = "Категория не найдена";
+            bookListEl.innerHTML = '<p>Пожалуйста, выберите категорию из левого меню.</p>';
+        }
+    </script>
+</body>
+</html>
