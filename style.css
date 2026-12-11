@@ -357,3 +357,40 @@ body {
 .ogl-text p {
     margin: 0.8em 0;
 }
+
+
+
+
+
+/* --- Вкладки (Tabs) --- */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 2em;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 1em;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    background: #f4f6f8;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #333;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: #e0e0e0;
+}
+
+.tab-btn.active {
+    background: #2980b9;
+    color: white;
+    border-color: #2980b9;
+    box-shadow: 0 2px 5px rgba(41, 128, 185, 0.3);
+}
