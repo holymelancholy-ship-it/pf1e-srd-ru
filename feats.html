@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Черты — Pathfinder 1e</title>
-    <link rel="stylesheet" href="style.css"> <!-- Подключаем общие стили -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Место для левой панели -->
     <div id="sidebar"></div>
 
-    <!-- Основной контент страницы -->
     <div class="content">
         <h1>Черты</h1>
         <input type="text" id="search" placeholder="Поиск по названию, описанию или источнику...">
@@ -18,10 +16,8 @@
         <div id="list" class="error">Загрузка...</div>
     </div>
 
-    <!-- Подключаем скрипт меню -->
     <script src="nav.js"></script>
 
-    <!-- Ваш скрипт для загрузки и отображения черт -->
     <script>
         const listEl = document.getElementById('list');
         const searchEl = document.getElementById('search');
@@ -36,8 +32,9 @@
 
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
-            const shown = feats.filter(f => (f.name || '').toLowerCase().includes(q));
-            const shown = q
+            
+            // Я переименовал "shown" в "filteredItems"
+            const filteredItems = q
                 ? feats.filter(f =>
                     (f.name_ru || '').toLowerCase().includes(q) ||
                     (f.name_en || '').toLowerCase().includes(q) ||
@@ -48,26 +45,14 @@
                   )
                 : feats;
 
-            countEl.textContent = `Показано: ${shown.length} из ${feats.length}`;
+            countEl.textContent = `Показано: ${filteredItems.length} из ${feats.length}`;
 
-            if (shown.length === 0) {
+            if (filteredItems.length === 0) {
                 listEl.innerHTML = '<p>Ничего не найдено.</p>';
                 return;
             }
-            listEl.innerHTML = shown.map(f => `
-                <div class="feat">
-                    <h2>${escapeHtml(f.name || 'Без названия')}</h2>
-                    ${f.type ? `<div class="type">${escapeHtml(f.type)}</div>` : ''}
-                    <div class="desc">${escapeHtml(f.description || f.benefit || '')}</div>
-                </div>
-            `).join('');
-        }
 
-        function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-            listEl.innerHTML = shown.map(f => {
+            listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
 
@@ -98,22 +83,13 @@
         fetch('data/feats.json')
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
-                if (!r.ok) throw new Error('HTTP ' + r.status + ' — проверьте, что data/feats.json существует');
                 return r.json();
             })
             .then(data => {
-                // На случай, если JSON — объект, а не массив
-                feats = Array.isArray(data) ? data : Object.values(data);
-                // Поддерживаем и массив, и одиночный объект, и объект-словарь
-                if (Array.isArray(data)) {
-                    feats = data;
-                } else if (data && typeof data === 'object' && data.name_ru) {
-                    feats = [data];
-                } else if (data && typeof data === 'object') {
-                    feats = Object.values(data);
-                } else {
-                    throw new Error('Неожиданный формат JSON');
-                }
+                if (Array.isArray(data)) feats = data;
+                else if (data && typeof data === 'object' && data.name_ru) feats = [data];
+                else if (data && typeof data === 'object') feats = Object.values(data);
+                else throw new Error('Неожиданный формат JSON');
                 render();
             })
             .catch(err => {
