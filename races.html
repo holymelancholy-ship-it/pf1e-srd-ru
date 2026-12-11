@@ -6,64 +6,72 @@
     <!-- Подключаем общие стили -->
     <link rel="stylesheet" href="style.css">
     
-    <style>
-        /* --- Локальные стили только для страницы народов --- */
-        .intro-text {
-            line-height: 1.5;
-            color: #333;
-            margin-top: 0.5em; 
-            margin-bottom: 1.5em;
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        .intro-text p {
-            margin-top: 0;
-            margin-bottom: 0;
-            text-indent: 1.5em; 
-        }
-
-        /* Выравнивание плашек по ширине (Flexbox) */
-        .race-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .race-item {
-            background: #f8f9fa;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 6px 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: 0.2s;
+      <style>
+        .race-header { border-bottom: 2px solid #333; padding-bottom: 0.2em; margin-bottom: 0.5em; }
+        .race-header h1 { margin: 0; border: none; padding: 0; font-size: 2.2em; }
+        .race-name-en { color: #666; font-style: italic; font-size: 1.2em; margin-left: 10px; }
+        .source-badge { display: inline-block; background: #2c3e50; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-left: 10px; vertical-align: middle; }
+        
+        /* Вводный текст под линией */
+        .race-intro { 
+            font-style: italic; 
+            color: #444; 
+            margin-top: 0.5em; /* Прижали к линии */
+            margin-bottom: 0.8em; /* Уменьшили отступ снизу */
+            text-align: justify; 
+            line-height: 1.45;
         }
         
-        .race-item:hover {
-            border-color: #2980b9;
-            background: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        /* Блоки с описанием (Описание, Общество и т.д.) */
+        .lore-section { 
+            margin-bottom: 0.6em; /* Минимальный отступ между секциями */
+            text-align: justify; 
+            hyphens: auto; 
+        }
+        
+        /* Заголовки внутри описания */
+        .lore-section h3 { 
+            color: #2980b9; 
+            margin-top: 0.6em; 
+            margin-bottom: 0.1em; /* Прижимаем текст к заголовку */
+            font-size: 1.15em; 
+        }
+        
+        /* Текст описания с красной строкой */
+        .lore-section p { 
+            margin: 0; 
+            text-indent: 1.5em; 
+            line-height: 1.45; 
         }
 
-        .race-name {
-            font-weight: 600;
-            font-size: 0.9em;
-            color: #2c3e50;
-            white-space: nowrap; 
+        /* Заголовки H2 (Штрихи народа и т.д.) */
+        .content h2 {
+            margin-top: 0.8em;
+            margin-bottom: 0.3em;
+            font-size: 1.3em;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 3px;
         }
 
-        .race-abbr {
-            background: #2c3e50;
-            color: white;
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-size: 0.7em;
-            font-weight: bold;
-            flex-shrink: 0;
-            margin-left: 8px;
+        /* Списки умений */
+        .traits-list { margin-bottom: 0.8em; }
+        .trait-item { margin-bottom: 0.3em; line-height: 1.4; } /* Уменьшили отступ между умениями */
+        .trait-item b { color: #2c3e50; }
+
+        /* Блок с именами */
+        .names-block { 
+            background: #f4f6f8; 
+            padding: 0.6em 1em; 
+            border-radius: 6px; 
+            margin-top: 0.5em;
+            margin-bottom: 0.8em; 
         }
+        .names-block p { margin: 0.1em 0; }
+
+        /* Роли классов */
+        .class-roles-list { margin-bottom: 1em; }
+        .class-role-item { margin-bottom: 0.3em; line-height: 1.4; }
+        .class-role-item b { color: #2980b9; }
     </style>
 </head>
 <body>
