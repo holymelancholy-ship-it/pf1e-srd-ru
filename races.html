@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Народы — Pathfinder 1e</title>
-    <!-- Подключаем общие стили -->
     <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
 
@@ -16,7 +14,7 @@
     <div class="content">
         <h1>Народы</h1>
         
-        <!-- Текст статьи (класс article-text делает красную строку и выравнивание) -->
+        <!-- Вводный текст (класс article-text делает красную строку и выравнивание) -->
         <div class="article-text">
             <p>Народы в ролевой игре Pathfinder — от крепких дварфов до благородных эльфов — это пестрая смесь культур, нравов, обличий и размеров. Следующий шаг в создании вашего персонажа после определения значения базовых характеристик — выбор народа, к которому он относится.</p>
             <p>Выбор народа, к которому относится ваш персонаж, — одно из важнейших решений, принимаемых вами при его создании. По мере роста могущества персонажа вы можете разнообразить его способности, добавляя уровни новых классов, дополнительные черты и умения. Но изменить народ, к которому относится герой, вы не сможете (если только в ход не пойдет какая-нибудь необычная магия вроде реинкарнации).</p>
@@ -48,6 +46,26 @@
         const countEl = document.getElementById('count');
         let races = [];
 
+        // Словарь: Русское название -> Имя файла в папке data/races/ (без .json)
+        const availableRaces = {
+            // Core Rulebook (CR)
+            "Дварф": "dwarf",
+            "Эльф": "elf",
+            "Гном": "gnome",
+            "Полурослик": "halfling",
+            "Полуэльф": "halfElf",
+            "Полуорк": "halfOrc",
+            "Человек": "human",
+            
+            // Дополнительные расы
+            "Дампир": "dhampir",
+            "Подменыш": "changeling",
+            "Ваянг": "wayang",
+            "Кобольд": "kobold",
+            "Глубинный гибрид": "deepOneHybrid",
+            "Самсаран": "samsaran"
+        };
+
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
             
@@ -66,26 +84,6 @@
                 return;
             }
 
-            // Словарь: Русское название -> Имя файла в папке data/races/
-            const availableRaces = {
-                // Core Rulebook (CR)
-                "Дварф": "dwarf",
-                "Эльф": "elf",
-                "Гном": "gnome",
-                "Полурослик": "halfling",
-                "Полуэльф": "halfElf",
-                "Полуорк": "halfOrc",
-                "Человек": "human",
-                
-                // Расы из других книг (если вы их уже залили)
-                "Дампир": "dhampir",
-                "Подменыш": "changeling",
-                "Ваянг": "wayang",
-                "Кобольд": "kobold",
-                "Глубинный гибрид": "deepOneHybrid",
-                "Самсаран": "samsaran"
-            };
-
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
@@ -102,6 +100,7 @@
             }).join('');
         }
 
+        // Загружаем список всех рас
         fetch('data/races.json')
             .then(r => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -115,6 +114,7 @@
                 listEl.innerHTML = `<p class="error">Не удалось загрузить data/races.json.<br>Ошибка: ${err.message}</p>`;
             });
 
+        // Обработка поиска
         searchEl.addEventListener('input', e => render(e.target.value));
     </script>
 </body>
