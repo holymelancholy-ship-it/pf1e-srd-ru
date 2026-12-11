@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Книга — Pathfinder 1e</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar"></div>
+
+    <div class="content">
+        <h1 id="book-title">Загрузка...</h1>
+        
+        <!-- Панель вкладок -->
+        <div class="tabs" id="tabs">
+            <button class="tab-btn active" data-target="all">Все материалы</button>
+            <button class="tab-btn" data-target="feats">Черты</button>
+            <button class="tab-btn" data-target="traits">Штрихи</button>
+            <button class="tab-btn" data-target="spells">Заклинания</button>
+        </div>
+
+        <!-- Сюда выводится контент -->
+        <div id="list" class="error">Загрузка данных...</div>
+    </div>
+
+    <script src="nav.js"></script>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookName = urlParams.get('book');
+        document.getElementById('book-title').textContent = bookName || "Книга не выбрана";
+
+        const listEl = document.getElementById('list');
+        const tabsEl = document.getElementById('tabs');
+
+        // Хранилища для данных
+        let allFeats = [];
+        let allTraits = [];
+        let allSpells = [];
+        
+        let currentTab = 'all';
+
+        function escapeHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function formatDescription(text) {
+            if (!text) return '';
+            let html = escapeHtml(text);
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            return html;
+        }
+
+        // --- ФУНКЦИИ ОТРИСОВКИ (скопированы из ваших страниц) ---
+        function renderFeat(f) {
+            const title = f.name_ru || f.name_en || 'Без названия';
+            const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
+            const meta = `<div class="meta"><span><b>Тип:</b> ${escapeHtml(f.type)}</span></div>`;
+            const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
+            const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
+            return `<div class="feat"><h2>${escapeHtml(title)}</h2>${nameEn}${meta}${desc}${benefit}</div>`;
+        }
+
+        function renderTrait(f) {
+            const title = f.name_ru || f.name_en || 'Без названия';
+            const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
+            const meta = `<div class="meta"><span><b>Тип:</b> ${escapeHtml(f.type)}</span></div>`;
+            const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
+            const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
+            return `<div class="trait"><h2>${escapeHtml(title)}</h2>${nameEn}${meta}${desc}${benefit}</div>`;
+        }
+
+        function renderSpell(f) {
+            const title = f.name_ru || f.name_en || 'Без названия';
+            const nameEn = f.name_ru && f.name_en ? ` <span class="name-en">(${escapeHtml(f.name_en)})</span>` : '';
+            const levelText = f.level ? ` <span class="spell-level">[Уровень ${escapeHtml(f.level)}]</span>` : '';
+            let statsHtml = '';
+            if (f.casting_time || f.range) {
+                statsHtml = `<div class="spell-stats">
+                    ${f.casting_time ? `<div><b>Время:</b> ${escapeHtml(f.casting_time)}</div>` : ''}
+                    ${f.range ? `<div><b>Дистанция:</b> ${escapeHtml(f.range)}</div>` : ''}
+                    ${f.duration ? `<div><b>Длительность:</b> ${escapeHtml(f.duration)}</div>` : ''}
+                </div>`;
+            }
+            return `<div class="spell-card"><h2>${escapeHtml(title)}${nameEn}${levelText}</h2>
+                ${f.school ? `<div class="spell-school"><b>Школа:</b> ${escapeHtml(f.school)}</div>` : ''}
+                ${statsHtml}
+                <div class="spell-desc">${formatDescription(f.description)}</div>
+            </div>`;
+        }
+
+        // --- ЛОГИКА ---
+        function renderContent() {
+            if (!bookName) return;
+            
+            // Фильтруем массивы по названию книги
+            // Используем includes(), чтобы находило, даже если в JSON написано "Кровь ковена (Blood of the Coven)"
+            const fFeats = allFeats.filter(x => x.source && x.source.includes(bookName));
+            const fTraits = allTraits.filter(x => x.source && x.source.includes(bookName));
+            const fSpells = allSpells.filter(x => x.source && x.source.includes(bookName));
+
+            let html = '';
+
+            if (currentTab === 'all' || currentTab === 'feats') {
+                if (fFeats.length > 0) {
+                    html += `<h2 style="margin-top:2em; color:#2c3e50;">Черты (${fFeats.length})</h2>`;
+                    html += fFeats.map(renderFeat).join('');
+                }
+            }
+
+            if (currentTab === 'all' || currentTab === 'traits') {
+                if (fTraits.length > 0) {
+                    html += `<h2 style="margin-top:2em; color:#2c3e50;">Штрихи (${fTraits.length})</h2>`;
+                    html += fTraits.map(renderTrait).join('');
+                }
+            }
+
+            if (currentTab === 'all' || currentTab === 'spells') {
+                if (fSpells.length > 0) {
+                    html += `<h2 style="margin-top:2em; color:#2c3e50;">Заклинания (${fSpells.length})</h2>`;
+                    html += fSpells.map(renderSpell).join('');
+                }
+            }
+
+            if (html === '') {
+                listEl.innerHTML = `<p>В этой книге пока нет переведенных материалов ${currentTab !== 'all' ? 'в этой категории' : ''}.</p>`;
+            } else {
+                listEl.innerHTML = html;
+                listEl.classList.remove('error');
+            }
+        }
+
+        // Загрузка всех данных параллельно
+        if (bookName) {
+            Promise.all([
+                fetch('data/feats.json').then(r => r.json()).catch(() => []),
+                fetch('data/traits.json').then(r => r.json()).catch(() => []),
+                fetch('data/spells.json').then(r => r.json()).catch(() => [])
+            ]).then(([featsData, traitsData, spellsData]) => {
+                allFeats = Array.isArray(featsData) ? featsData : [];
+                allTraits = Array.isArray(traitsData) ? traitsData : [];
+                allSpells = Array.isArray(spellsData) ? spellsData : [];
+                renderContent();
+            }).catch(err => {
+                listEl.textContent = 'Ошибка загрузки данных: ' + err.message;
+            });
+        } else {
+            listEl.textContent = 'Книга не выбрана. Вернитесь в меню.';
+        }
+
+        // Обработка кликов по вкладкам
+        tabsEl.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-btn')) {
+                // Убираем активный класс у всех кнопок
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                // Добавляем нажатой
+                e.target.classList.add('active');
+                // Меняем текущую вкладку и перерисовываем
+                currentTab = e.target.getAttribute('data-target');
+                renderContent();
+            }
+        });
+    </script>
+</body>
+</html>
