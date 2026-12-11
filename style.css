@@ -52,7 +52,63 @@ body {
     flex: 1;
     box-sizing: border-box;
 }
+/* Стили для заклинаний */
+.spell-card {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 1.2em;
+    margin-bottom: 1.5em;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
 
+.spell-card h2 {
+    margin: 0 0 0.5em 0;
+    font-size: 1.3em;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.3em;
+}
+
+.spell-level {
+    color: #a00;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.spell-school, .spell-circle {
+    font-size: 0.95em;
+    margin-bottom: 0.3em;
+    color: #333;
+}
+
+.spell-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5em;
+    margin: 1em 0;
+    font-size: 0.9em;
+    background: #f9f9f9;
+    padding: 1em;
+    border-radius: 4px;
+}
+
+.spell-stats div {
+    color: #444;
+}
+
+.spell-desc {
+    line-height: 1.6;
+    margin-top: 1em;
+}
+
+.source-line {
+    margin-top: 1em;
+    font-size: 0.85em;
+    color: #777;
+    font-style: italic;
+    text-align: right;
+}
 /* Стили для карточек (Черты и Штрихи) */
 .feat, .trait {
     border: 1px solid #ccc;
