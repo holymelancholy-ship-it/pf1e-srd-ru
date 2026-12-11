@@ -141,38 +141,70 @@ body {
 }
 
 /* ==========================================================================
-   3. ОСНОВНОЙ КОНТЕНТ
+   3. ОСНОВНОЙ КОНТЕНТ И ГЛОБАЛЬНАЯ ТИПОГРАФИКА
    ========================================================================== */
 .content {
     margin-left: 280px;
     padding: 1.5em 3em;
-    /* Блок будет занимать всю доступную ширину минус отступы */
-    width: calc(100% - 280px); 
-    /* Но не более 1400px (чтобы строки не были слишком длинными) */
-    max-width: 1400px; 
+    width: calc(100% - 280px);
+    max-width: 1300px;
     box-sizing: border-box;
     flex: 1;
 }
 
+/* Заголовки */
 .content h1 {
     border-bottom: 2px solid #333;
     padding-bottom: 0.1em;
     margin-top: 0;
-    margin-bottom: 0.6em; /* Уменьшили отступ под заголовком */
+    margin-bottom: 0.6em;
     color: #2c3e50;
     line-height: 1.2;
     font-size: 2em;
 }
 
 .content h2 {
-    margin-top: 1em; /* Уменьшили отступ над H2 */
+    margin-top: 1em;
     margin-bottom: 0.4em;
     font-size: 1.4em;
+    color: #2c3e50;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 3px;
 }
 
+.content h3 {
+    margin-top: 0.8em;
+    margin-bottom: 0.1em;
+    font-size: 1.15em;
+    color: #2980b9;
+}
+
+/* Базовый абзац (без красной строки, для карточек) */
 .content p {
     margin-top: 0;
     margin-bottom: 0.5em;
+    line-height: 1.45;
+}
+
+/* СПЕЦИАЛЬНЫЙ КЛАСС ДЛЯ КНИЖНОГО ТЕКСТА (с красной строкой) */
+.article-text p {
+    margin-top: 0;
+    margin-bottom: 0;
+    text-align: justify;
+    hyphens: auto;
+    text-indent: 1.5em; /* Красная строка */
+}
+
+/* Списки */
+.content ul, .content ol {
+    margin-top: 0.3em;
+    margin-bottom: 0.8em;
+    padding-left: 1.5em;
+}
+
+.content li {
+    margin-bottom: 0.3em;
+    line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -180,9 +212,9 @@ body {
    ========================================================================== */
 #search {
     width: 100%;
-    padding: 0.5em 1em; /* Сделали поиск тоньше */
+    padding: 0.5em 1em;
     font-size: 0.95em;
-    margin-bottom: 0.5em; /* Уменьшили пустоту под поиском */
+    margin-bottom: 0.5em;
     box-sizing: border-box;
     border: 2px solid #ccc;
     border-radius: 6px;
@@ -195,9 +227,9 @@ body {
 }
 
 #count {
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 1em;
+    font-size: 0.85em;
+    color: #777;
+    margin-bottom: 10px;
 }
 /* ==========================================================================
    5. КАРТОЧКИ (ЧЕРТЫ И ШТРИХИ)
