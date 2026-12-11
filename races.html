@@ -66,17 +66,38 @@
                 return;
             }
 
+            // Словарь: Русское название -> Имя файла в папке data/races/
+            const availableRaces = {
+                // Core Rulebook (CR)
+                "Дварф": "dwarf",
+                "Эльф": "elf",
+                "Гном": "gnome",
+                "Полурослик": "halfling",
+                "Полуэльф": "halfElf",
+                "Полуорк": "halfOrc",
+                "Человек": "human",
+                
+                // Расы из других книг (если вы их уже залили)
+                "Дампир": "dhampir",
+                "Подменыш": "changeling",
+                "Ваянг": "wayang",
+                "Кобольд": "kobold",
+                "Глубинный гибрид": "deepOneHybrid",
+                "Самсаран": "samsaran"
+            };
+
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
                 
                 let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
                 
-                // Делаем Дварфа ссылкой
-                if (title === "Дварф") {
-                    return `<a href="race.html?race=dwarf" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
+                // Если название расы есть в нашем словаре — делаем её ссылкой
+                if (availableRaces[title]) {
+                    return `<a href="race.html?race=${availableRaces[title]}" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
                 }
 
+                // Если файла с описанием еще нет, выводим просто как текст (некликабельно)
                 return `<div class="race-item">${innerHtml}</div>`;
             }).join('');
         }
