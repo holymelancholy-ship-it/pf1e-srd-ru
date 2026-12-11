@@ -16,28 +16,16 @@
         <div id="list" class="error">Загрузка...</div>
     </div>
 
+    <!-- Скрипт меню -->
     <script src="nav.js"></script>
+    <!-- Подключаем общий генератор карточек -->
+    <script src="cards.js"></script>
 
     <script>
         const listEl = document.getElementById('list');
         const searchEl = document.getElementById('search');
         const countEl = document.getElementById('count');
         let spells = [];
-
-        function escapeHtml(s) {
-            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
-
-        // Функция для форматирования описания (жирный текст и курсив)
-        function formatDescription(text) {
-            if (!text) return '';
-            let html = escapeHtml(text);
-            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-            return html;
-        }
 
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
@@ -47,6 +35,7 @@
                     (f.name_ru || '').toLowerCase().includes(q) ||
                     (f.name_en || '').toLowerCase().includes(q) ||
                     (f.school || '').toLowerCase().includes(q) ||
+                    (f.circle || '').toLowerCase().includes(q) ||
                     (f.description || '').toLowerCase().includes(q)
                   )
                 : spells;
@@ -58,39 +47,9 @@
                 return;
             }
 
-            listEl.innerHTML = filteredItems.map(f => {
-                const title = f.name_ru || f.name_en || 'Без названия';
-                const nameEn = f.name_ru && f.name_en ? ` <span class="name-en">(${escapeHtml(f.name_en)})</span>` : '';
-                const levelText = f.level ? ` <span class="spell-level">[Уровень ${escapeHtml(f.level)}]</span>` : '';
-
-                // Блок со статами (сетка)
-                let statsHtml = '';
-                if (f.casting_time || f.range || f.components) {
-                    statsHtml = `
-                    <div class="spell-stats">
-                        ${f.casting_time ? `<div><b>Время:</b> ${escapeHtml(f.casting_time)}</div>` : ''}
-                        ${f.components ? `<div><b>Компоненты:</b> ${escapeHtml(f.components)}</div>` : ''}
-                        ${f.range ? `<div><b>Дистанция:</b> ${escapeHtml(f.range)}</div>` : ''}
-                        ${f.target ? `<div><b>Цель:</b> ${escapeHtml(f.target)}</div>` : ''}
-                        ${f.duration ? `<div><b>Длительность:</b> ${escapeHtml(f.duration)}</div>` : ''}
-                        ${f.saving_throw ? `<div><b>Испытание:</b> ${escapeHtml(f.saving_throw)}</div>` : ''}
-                        ${f.spell_resistance ? `<div><b>Устойчивость к магии:</b> ${escapeHtml(f.spell_resistance)}</div>` : ''}
-                    </div>`;
-                }
-
-                const desc = f.description ? `<div class="spell-desc">${formatDescription(f.description)}</div>` : '';
-                const source = f.source ? `<div class="source-line"><b>Источник:</b> ${escapeHtml(f.source)}</div>` : '';
-
-                return `<div class="spell-card">
-                    <h2>${escapeHtml(title)}${nameEn}${levelText}</h2>
-                    ${f.school ? `<div class="spell-school"><b>Школа:</b> ${escapeHtml(f.school)}</div>` : ''}
-                    ${f.circle ? `<div class="spell-circle"><b>Круг:</b> ${escapeHtml(f.circle)}</div>` : ''}
-                    ${statsHtml}
-                    <hr>
-                    ${desc}
-                    ${source}
-                </div>`;
-            }).join('');
+            // Вызываем функцию из cards.js
+            listEl.innerHTML = filteredItems.map(createSpellCard).join('');
+            listEl.classList.remove('error');
         }
 
         fetch('data/spells.json')
@@ -99,10 +58,7 @@
                 return r.json();
             })
             .then(data => {
-                if (Array.isArray(data)) spells = data;
-                else if (data && typeof data === 'object' && data.name_ru) spells = [data];
-                else if (data && typeof data === 'object') spells = Object.values(data);
-                else throw new Error('Неожиданный формат JSON');
+                spells = Array.isArray(data) ? data : Object.values(data);
                 render();
             })
             .catch(err => {
