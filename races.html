@@ -4,6 +4,55 @@
     <meta charset="UTF-8">
     <title>Народы — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Компактные карточки специально для народов */
+        .race-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .race-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .race-item:hover {
+            border-color: #2980b9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .race-name {
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+        .race-name-en {
+            font-size: 0.8em;
+            color: #888;
+            font-style: italic;
+            margin-left: 5px;
+        }
+        .race-abbr {
+            background: #2c3e50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        .intro-text {
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 2em;
+        }
+    </style>
 </head>
 <body>
 
@@ -11,9 +60,23 @@
 
     <div class="content">
         <h1>Народы</h1>
+        
+        <!-- Вводный текст, скопированный со страницы pathfinder.family/race -->
+        <div class="intro-text">
+            <p>Народы в ролевой игре Pathfinder — от крепких дварфов до благородных эльфов — это пестрая смесь культур, нравов, обличий и размеров. Следующий шаг в создании вашего персонажа после определения значения базовых характеристик — выбор народа, к которому он относится.</p>
+            <p>Выбор народа, к которому относится ваш персонаж, — одно из важнейших решений, принимаемых вами при его создании. По мере роста могущества персонажа вы можете разнообразить его способности, добавляя уровни новых классов, дополнительные черты и умения. Но изменить народ, к которому относится герой, вы не сможете (если только в ход не пойдет какая-нибудь необычная магия вроде реинкарнации).</p>
+            <p>У каждого народа есть одна или несколько ролей, которые им наиболее подходят. Из дварфов, например, получаются куда лучшие бойцы, чем колдуны, а полурослики намного хуже полуорков смотрятся в качестве варваров. При выборе происхождения своего героя учитывайте достоинства и недостатки каждого из вариантов.</p>
+            <p>Хотя игра за персонажа с неожиданным сочетанием народа и класса может показаться интересной, будет совсем не весело набрать пару-тройку уровней и лишь потом сообразить, что герою стоило бы иметь совсем другое происхождение. Все народы представлены одним и тем же образом. Рассказ начинается с общей характеристики народа и его роли в игровом мире. Далее следует описание внешности и физических данных его типичного представителя, краткий обзор общественного уклада и несколько слов о взаимоотношениях этого народа с остальными.</p>
+            <p>Хотя выбор народа не обязывает вашего героя выбирать определенную религию или мировоззрение, в описании приводятся типичные для этой культуры варианты. Далее кратко рассматриваются причины, по которым представитель этого народа мог выбрать вместо обыденного существования полную невзгод и опасностей жизнь искателя приключений. В заключение мы приводим несколько примеров мужских и женских имен, типичных для народа.</p>
+            <p>Каждый из описанных народов имеет свой набор особых способностей и модификаторов, которые применяются ко всем его представителям. Это так называемые особенности народа. Каждый народ также имеет набор модификаторов к значениям характеристик, полученных на предыдущем этапе создания вашего героя. Эти модификаторы могут опустить значение характеристики ниже 3 и поднять выше 18, но постарайтесь избегать слишком низких значений: нет более верного способа обеспечить персонажу скорую смерть, чем дать ему Выносливость 3, и нет более быстрого способа довести себя и окружающих до исступления, чем дать ему Харизму 3.</p>
+        </div>
+
+        <h2>Список народов</h2>
         <input type="text" id="search" placeholder="Поиск по названию...">
         <div id="count"></div>
-        <div id="list" class="error">Загрузка...</div>
+        <div id="list" class="race-grid">
+            <p>Загрузка...</p>
+        </div>
     </div>
 
     <script src="nav.js"></script>
@@ -44,16 +107,14 @@
 
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
-                const nameEn = f.name_ru && f.name_en ? `<span class="name-en" style="font-size:0.9em; font-style:italic; color:#666;">(${f.name_en})</span>` : '';
-                const sourceBadge = f.source ? `<span class="abbr-badge" style="background:#2c3e50; color:#fff; padding:2px 6px; border-radius:4px; font-size:0.8em; font-weight:bold; margin-left:10px;">${f.source}</span>` : '';
+                const nameEn = (f.name_ru && f.name_en) ? `<span class="race-name-en">(${f.name_en})</span>` : '';
+                const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
                 
-                return `<div class="feat" style="display: flex; justify-content: space-between; align-items: center; padding: 1em 1.5em; margin-bottom: 1em;">
+                return `<div class="race-item">
                     <div>
-                        <h2 style="margin:0; font-size:1.2em;">${title} ${nameEn}</h2>
+                        <span class="race-name">${title}</span>${nameEn}
                     </div>
-                    <div>
-                        ${sourceBadge}
-                    </div>
+                    ${sourceBadge}
                 </div>`;
             }).join('');
         }
@@ -69,7 +130,7 @@
                 listEl.classList.remove('error');
             })
             .catch(err => {
-                listEl.textContent = 'Не удалось загрузить races.json: ' + err.message;
+                listEl.innerHTML = 'Не удалось загрузить races.json: ' + err.message;
             });
 
         searchEl.addEventListener('input', e => render(e.target.value));
