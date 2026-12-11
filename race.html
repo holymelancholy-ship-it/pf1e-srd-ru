@@ -5,27 +5,52 @@
     <title>Народ — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .race-header { border-bottom: 2px solid #333; padding-bottom: 0.5em; margin-bottom: 1em; }
+        /* Локальные стили для уникальных элементов страницы народа */
+        .race-header { border-bottom: 2px solid #333; padding-bottom: 0.2em; margin-bottom: 0.5em; }
         .race-header h1 { margin: 0; border: none; padding: 0; font-size: 2.2em; }
         .race-name-en { color: #666; font-style: italic; font-size: 1.2em; margin-left: 10px; }
-        .source-badge { display: inline-block; background: #2c3e50; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-left: 10px; vertical-align: middle; }
         
-        .race-intro { font-style: italic; color: #444; margin-bottom: 1.5em; text-align: justify; }
+        .source-badge { 
+            display: inline-block; 
+            background: #2c3e50; 
+            color: white; 
+            padding: 3px 8px; 
+            border-radius: 4px; 
+            font-size: 0.8em; 
+            font-weight: bold; 
+            margin-left: 10px; 
+            vertical-align: middle; 
+        }
         
-        .lore-section { margin-bottom: 1.5em; text-align: justify; hyphens: auto; }
-        .lore-section h3 { color: #2980b9; margin-bottom: 0.2em; margin-top: 1em; font-size: 1.2em; }
-        .lore-section p { margin: 0; text-indent: 1.5em; line-height: 1.5; }
-
-        .traits-list { margin-bottom: 2em; }
-        .trait-item { margin-bottom: 0.8em; line-height: 1.4; }
-        .trait-item b { color: #2c3e50; }
-
-        .names-block { background: #f4f6f8; padding: 1em; border-radius: 6px; margin-bottom: 1.5em; }
-        .names-block p { margin: 0.2em 0; }
-
-        .class-roles-list { margin-bottom: 2em; }
-        .class-role-item { margin-bottom: 1em; line-height: 1.4; }
-        .class-role-item b { color: #2980b9; }
+        .race-intro { 
+            font-style: italic; 
+            color: #444; 
+            margin-top: 0.5em; 
+            margin-bottom: 1em; 
+            text-align: justify; 
+            line-height: 1.45; 
+        }
+        
+        .trait-item, .class-role-item { 
+            margin-bottom: 0.4em; 
+            line-height: 1.45; 
+        }
+        
+        .trait-item b, .class-role-item b { 
+            color: #2c3e50; 
+        }
+        
+        .names-block { 
+            background: #f4f6f8; 
+            padding: 0.6em 1em; 
+            border-radius: 6px; 
+            margin-top: 0.5em; 
+            margin-bottom: 1em; 
+        }
+        
+        .names-block p { 
+            margin: 0.1em 0; 
+        }
     </style>
 </head>
 <body>
@@ -49,16 +74,17 @@
                     return r.json();
                 })
                 .then(race => {
-                    // Секции лора
+                    // Блок лора (обернут в article-text для красной строки и ширины)
                     let loreHtml = `
-                        <div class="lore-section"><h3>Описание</h3><p>${race.description}</p></div>
-                        <div class="lore-section"><h3>Общество</h3><p>${race.society}</p></div>
-                        <div class="lore-section"><h3>Отношения</h3><p>${race.relations}</p></div>
-                        <div class="lore-section"><h3>Мировоззрение и религия</h3><p>${race.alignment_religion}</p></div>
-                        <div class="lore-section"><h3>Приключения</h3><p>${race.adventures}</p></div>
+                        <div class="article-text">
+                            <h3>Описание</h3><p>${race.description}</p>
+                            <h3>Общество</h3><p>${race.society}</p>
+                            <h3>Отношения</h3><p>${race.relations}</p>
+                            <h3>Мировоззрение и религия</h3><p>${race.alignment_religion}</p>
+                            <h3>Приключения</h3><p>${race.adventures}</p>
+                        </div>
                     `;
 
-                    // Имена
                     let namesHtml = `
                         <div class="names-block">
                             <p><b>Примеры мужских имен:</b> ${race.names_male}</p>
@@ -66,27 +92,22 @@
                         </div>
                     `;
 
-                    // Стандартные черты
                     let traitsHtml = race.traits_standard.map(t => `
                         <div class="trait-item"><b>${t.name}:</b> ${t.desc}</div>
                     `).join('');
 
-                    // Альтернативные черты
                     let altTraitsHtml = race.traits_alternate.map(t => `
                         <div class="trait-item"><b>${t.name}:</b> ${t.desc}</div>
                     `).join('');
 
-                    // Предпочитаемые классы
                     let favoredHtml = race.favored_class_options.map(fc => `
                         <div class="trait-item"><b>${fc.class}:</b> ${fc.bonus}</div>
                     `).join('');
 
-                    // Роли классов
                     let rolesHtml = race.class_roles.map(cr => `
                         <div class="class-role-item"><b>${cr.class}:</b> ${cr.desc}</div>
                     `).join('');
 
-                    // Сборка
                     contentEl.innerHTML = `
                         <div class="race-header">
                             <h1>${race.name_ru} <span class="race-name-en">(${race.name_en})</span> <span class="source-badge">${race.source}</span></h1>
@@ -97,13 +118,13 @@
                         ${namesHtml}
 
                         <h2>Штрихи народа</h2>
-                        <div class="traits-list">${traitsHtml}</div>
+                        <div>${traitsHtml}</div>
 
                         <h2>Альтернативные штрихи народа</h2>
-                        <div class="traits-list">${altTraitsHtml}</div>
+                        <div>${altTraitsHtml}</div>
 
                         <h2>Предпочитаемые классы</h2>
-                        <div class="traits-list">${favoredHtml}</div>
+                        <div>${favoredHtml}</div>
 
                         <h2>Авантюристы</h2>
                         <div class="class-roles-list">${rolesHtml}</div>
