@@ -1,17 +1,22 @@
-/* Общие настройки */
+/* ==========================================================================
+   1. БАЗОВЫЕ НАСТРОЙКИ И МАКЕТ
+   ========================================================================== */
 body {
     margin: 0;
-    font-family: sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #222;
     line-height: 1.5;
-    display: flex; /* Делаем flex-контейнер, чтобы сайдбар был слева */
+    display: flex;
+    background-color: #fff;
 }
 
-/* Стили для левой панели */
+/* ==========================================================================
+   2. ЛЕВАЯ ПАНЕЛЬ (САЙДБАР)
+   ========================================================================== */
 #sidebar {
-    width: 260px;
+    width: 280px; /* Чуть шире, чтобы влезали длинные названия */
     height: 100vh;
-    position: fixed; /* Фиксируем панель, чтобы она не скроллилась */
+    position: fixed;
     top: 0;
     left: 0;
     background: #2c3e50;
@@ -20,51 +25,232 @@ body {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 10px; /* Расстояние между ссылками */
+    overflow-y: auto;
+    z-index: 100;
 }
 
 #sidebar h2 {
     color: #ecf0f1;
     margin-top: 0;
-    font-size: 1.3em;
+    font-size: 1.4em;
     border-bottom: 1px solid #34495e;
-    padding-bottom: 10px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    text-align: center;
 }
 
-#sidebar a {
+/* --- Навигация --- */
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Общие стили для ссылок и заголовков (summary) */
+.side-nav a, .side-nav summary {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
     color: #bdc3c7;
     text-decoration: none;
-    padding: 10px;
     border-radius: 4px;
-    transition: 0.2s;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
 }
 
-#sidebar a:hover {
+.side-nav a:hover, .side-nav summary:hover {
     background: #34495e;
     color: white;
 }
 
-/* Стили для основного контента справа */
+/* Настройки для выпадающих списков */
+.side-nav details {
+    display: block;
+    width: 100%;
+}
+
+.side-nav summary {
+    list-style: none;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.side-nav summary::-webkit-details-marker {
+    display: none; /* Убираем стандартный треугольник */
+}
+
+/* Плюсики и минусы */
+.side-nav summary::after {
+    content: "+";
+    color: #7f8c8d;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.side-nav details[open] > summary::after {
+    content: "−";
+}
+
+/* Контейнер для вложенных ссылок (чтобы они шли строго друг под другом) */
+.nested-links {
+    display: flex;
+    flex-direction: column; 
+    padding-left: 10px;
+    border-left: 1px solid #34495e;
+    margin: 5px 0 5px 15px; /* Отступ слева для иерархии */
+}
+
+.side-nav details a {
+    padding: 8px 12px;
+    font-size: 0.95em;
+    font-weight: normal;
+}
+
+/* Вложенные details (например, внутри Снаряжения) */
+.nested-links details {
+    margin-top: 2px;
+}
+
+.nested-links details summary {
+    padding: 8px 12px;
+    font-size: 0.95em;
+}
+
+/* Подсветка активной страницы */
+.side-nav a.active {
+    background: #2980b9;
+    color: white;
+    font-weight: bold;
+}
+
+/* Заглушки (ссылки, которые еще не работают) */
+.side-nav a[href="#"], .disabled-link {
+    color: #7f8c8d;
+    cursor: default;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    display: block;
+}
+
+.side-nav a[href="#"]:hover {
+    background: transparent;
+    color: #7f8c8d;
+}
+
+/* ==========================================================================
+   3. ОСНОВНОЙ КОНТЕНТ
+   ========================================================================== */
 .content {
-    margin-left: 260px; /* Отступ равен ширине сайдбара */
-    padding: 2em;
-    max-width: 900px;
+    margin-left: 280px; /* Отступ равен ширине сайдбара */
+    padding: 3em 4em;
+    max-width: 1000px;
     flex: 1;
     box-sizing: border-box;
 }
-/* Стили для заклинаний */
-.spell-card {
-    border: 1px solid #ccc;
+
+.content h1 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.3em;
+    margin-top: 0;
+    margin-bottom: 1.5em;
+    color: #2c3e50;
+}
+
+/* ==========================================================================
+   4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
+   ========================================================================== */
+#search {
+    width: 100%;
+    padding: 0.8em 1em;
+    font-size: 1em;
+    margin-bottom: 1em;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
     border-radius: 6px;
-    padding: 1.2em;
+    transition: border-color 0.2s;
+}
+
+#search:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+#count {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 1.5em;
+}
+
+.error {
+    color: #b00;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   5. КАРТОЧКИ (ЧЕРТЫ И ШТРИХИ)
+   ========================================================================== */
+.feat, .trait {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.2em 1.5em;
+    margin-bottom: 1.5em;
+    background: #fafafa;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.feat h2, .trait h2 {
+    margin: 0 0 0.2em;
+    font-size: 1.3em;
+    color: #2c3e50;
+}
+
+.name-en {
+    color: #555;
+    font-style: italic;
+    font-size: 0.95em;
+    margin-bottom: 0.6em;
+}
+
+.meta {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 0.8em;
+    padding-bottom: 0.8em;
+    border-bottom: 1px dashed #ccc;
+}
+
+.meta span {
+    margin-right: 1.5em;
+    display: inline-block;
+}
+
+.label {
+    font-weight: bold;
+    color: #333;
+}
+
+.feat p, .trait p {
+    margin: 0.5em 0;
+}
+
+/* ==========================================================================
+   6. КАРТОЧКИ ЗАКЛИНАНИЙ
+   ========================================================================== */
+.spell-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5em;
     margin-bottom: 1.5em;
     background: #fff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
 }
 
 .spell-card h2 {
     margin: 0 0 0.5em 0;
-    font-size: 1.3em;
+    font-size: 1.4em;
     color: #2c3e50;
     border-bottom: 1px solid #eee;
     padding-bottom: 0.3em;
@@ -73,7 +259,11 @@ body {
 .spell-level {
     color: #a00;
     font-weight: bold;
-    font-size: 0.9em;
+    font-size: 0.85em;
+    background: #ffeaea;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
 }
 
 .spell-school, .spell-circle {
@@ -85,12 +275,13 @@ body {
 .spell-stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.5em;
-    margin: 1em 0;
+    gap: 0.6em;
+    margin: 1.2em 0;
     font-size: 0.9em;
-    background: #f9f9f9;
-    padding: 1em;
-    border-radius: 4px;
+    background: #f4f6f8;
+    padding: 1em 1.2em;
+    border-radius: 6px;
+    border-left: 4px solid #2980b9;
 }
 
 .spell-stats div {
@@ -100,95 +291,69 @@ body {
 .spell-desc {
     line-height: 1.6;
     margin-top: 1em;
+    color: #333;
 }
 
 .source-line {
-    margin-top: 1em;
+    margin-top: 1.5em;
     font-size: 0.85em;
     color: #777;
     font-style: italic;
     text-align: right;
+    border-top: 1px solid #eee;
+    padding-top: 0.8em;
 }
-/* Стили для карточек (Черты и Штрихи) */
-.feat, .trait {
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 1em 1.2em;
-    margin-bottom: 1em;
+
+/* ==========================================================================
+   7. ГЛАВНАЯ СТРАНИЦА (СЕТКА КАРТОЧЕК)
+   ========================================================================== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5em;
+    margin-top: 2em;
+}
+
+.card {
+    border: 2px solid #eee;
+    border-radius: 8px;
+    padding: 1.5em;
     background: #fafafa;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.feat h2, .trait h2 {
-    margin: 0 0 0.2em;
-    font-size: 1.25em;
+.card:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    border-color: #2980b9;
+    transform: translateY(-3px);
+    background: #fff;
 }
 
-.name-en {
+.card h2 {
+    margin-top: 0;
+    color: #2980b9;
+    margin-bottom: 0.5em;
+}
+
+.card p {
     color: #555;
-    font-style: italic;
     font-size: 0.95em;
-    margin-bottom: 0.4em;
+    margin: 0;
 }
 
-.meta {
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 0.8em;
+/* ==========================================================================
+   8. СТРАНИЦА ЛИЦЕНЗИИ
+   ========================================================================== */
+.ogl-text {
+    font-size: 0.95em;
+    color: #444;
 }
-
-.meta span {
-    margin-right: 1em;
-}
-
-.label {
-    font-weight: bold;
-    color: #333;
-}
-
-.feat p, .trait p {
-    margin: 0.4em 0;
-}
-
-/* Поле поиска */
-#search {
-    width: 100%;
-    padding: 0.8em;
-    font-size: 1em;
-    margin-bottom: 1em;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-#count {
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 1em;
-}
-.error { color: #b00; }
-/* Стили для вложенных details в меню */
-.side-nav details details {
-    margin-left: 15px; /* Отступ для вложенных категорий */
-    border-left: 1px solid #34495e; /* Визуальное отделение */
-    padding-left: 5px;
-}
-
-.side-nav details details summary {
-    font-size: 0.9em; /* Чуть меньший шрифт для подкатегорий */
-    padding: 8px 10px;
-}
-
-.side-nav details details a {
-    padding-left: 20px; /* Дополнительный отступ для ссылок внутри подкатегорий */
-    font-size: 0.9em;
-}
-
-/* Стиль для заглушек (ссылки без href) */
-.side-nav a[href="#"] {
-    color: #7f8c8d;
-    cursor: default;
-}
-.side-nav a[href="#"]:hover {
-    background: transparent;
-    color: #7f8c8d;
+.ogl-text p {
+    margin: 0.8em 0;
 }
