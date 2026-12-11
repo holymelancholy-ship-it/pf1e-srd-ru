@@ -3,37 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <title>Народы — Pathfinder 1e</title>
+    <!-- Подключаем общие стили -->
     <link rel="stylesheet" href="style.css">
+    
     <style>
-        /* Вводный текст */
+        /* --- Локальные стили только для страницы народов --- */
         .intro-text {
             line-height: 1.5;
             color: #333;
-            margin-top: 0; 
-            margin-bottom: 1.2em; /* Только небольшой отступ перед списком */
+            margin-top: 0.5em; 
+            margin-bottom: 1.5em;
             text-align: justify;
             hyphens: auto;
         }
 
-        /* Красная строка, без разрывов */
         .intro-text p {
-            margin: 0;
-            text-indent: 1.5em;
+            margin-top: 0;
+            margin-bottom: 0;
+            text-indent: 1.5em; 
         }
 
-        /* Выравнивание плашек по ширине текста (Flexbox) */
+        /* Выравнивание плашек по ширине (Flexbox) */
         .race-list {
             display: flex;
-            flex-wrap: wrap; /* Разрешаем перенос на новую строку */
-            gap: 8px; /* Расстояние между плашками */
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        /* Плашки */
         .race-item {
             background: #f8f9fa;
             border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 6px 10px; /* Сделали плашки компактнее */
+            padding: 6px 10px;
             display: inline-flex;
             align-items: center;
             justify-content: space-between;
@@ -96,16 +97,17 @@
         </div>
     </div>
 
-    <!-- Скрипты -->
+    <!-- Скрипт меню -->
     <script src="nav.js"></script>
 
+    <!-- Скрипт загрузки данных -->
     <script>
         const listEl = document.getElementById('list');
         const searchEl = document.getElementById('search');
         const countEl = document.getElementById('count');
         let races = [];
 
-                function render(filter = '') {
+        function render(filter = '') {
             const q = filter.trim().toLowerCase();
             
             const filteredItems = q
@@ -129,11 +131,31 @@
                 
                 let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
                 
-                // Если это дварф, делаем ссылку
+                // Проверка: делаем Дварфа ссылкой на новую страницу
                 if (title === "Дварф") {
                     return `<a href="race.html?race=dwarf" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
                 }
 
+                // Остальные пока просто плашки
                 return `<div class="race-item">${innerHtml}</div>`;
             }).join('');
         }
+
+        // Загружаем JSON
+        fetch('data/races.json')
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(data => {
+                races = Array.isArray(data) ? data : Object.values(data);
+                render();
+            })
+            .catch(err => {
+                listEl.innerHTML = `<p class="error">Не удалось загрузить data/races.json.<br>Ошибка: ${err.message}</p>`;
+            });
+
+        searchEl.addEventListener('input', e => render(e.target.value));
+    </script>
+</body>
+</html>
