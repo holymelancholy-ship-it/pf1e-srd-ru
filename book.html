@@ -26,7 +26,7 @@
 
     <script src="nav.js"></script>
 
-    <script>
+     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const bookName = urlParams.get('book');
         document.getElementById('book-title').textContent = bookName || "Книга не выбрана";
@@ -34,7 +34,6 @@
         const listEl = document.getElementById('list');
         const tabsEl = document.getElementById('tabs');
 
-        // Хранилища для данных
         let allFeats = [];
         let allTraits = [];
         let allSpells = [];
@@ -55,41 +54,72 @@
             return html;
         }
 
-        // --- ФУНКЦИИ ОТРИСОВКИ (скопированы из ваших страниц) ---
+        // --- ПОЛНЫЕ ФУНКЦИИ ОТРИСОВКИ ---
         function renderFeat(f) {
             const title = f.name_ru || f.name_en || 'Без названия';
             const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-            const meta = `<div class="meta"><span><b>Тип:</b> ${escapeHtml(f.type)}</span></div>`;
+            
+            const metaParts = [];
+            if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
+            if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
+            const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
+
+            const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
             const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
             const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
-            return `<div class="feat"><h2>${escapeHtml(title)}</h2>${nameEn}${meta}${desc}${benefit}</div>`;
+            const normal = f.normal ? `<p><span class="label">Обычно:</span> ${escapeHtml(f.normal)}</p>` : '';
+            const special = f.special ? `<p><span class="label">Особое:</span> ${escapeHtml(f.special)}</p>` : '';
+
+            return `<div class="feat">
+                <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}${normal}${special}
+            </div>`;
         }
 
         function renderTrait(f) {
             const title = f.name_ru || f.name_en || 'Без названия';
             const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-            const meta = `<div class="meta"><span><b>Тип:</b> ${escapeHtml(f.type)}</span></div>`;
+            
+            const metaParts = [];
+            if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
+            if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
+            const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
+
+            const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
             const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
             const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
-            return `<div class="trait"><h2>${escapeHtml(title)}</h2>${nameEn}${meta}${desc}${benefit}</div>`;
+
+            return `<div class="trait">
+                <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}
+            </div>`;
         }
 
         function renderSpell(f) {
             const title = f.name_ru || f.name_en || 'Без названия';
             const nameEn = f.name_ru && f.name_en ? ` <span class="name-en">(${escapeHtml(f.name_en)})</span>` : '';
             const levelText = f.level ? ` <span class="spell-level">[Уровень ${escapeHtml(f.level)}]</span>` : '';
+
+            // Восстанавливаем сетку со всеми статами
             let statsHtml = '';
-            if (f.casting_time || f.range) {
-                statsHtml = `<div class="spell-stats">
+            if (f.casting_time || f.components || f.range || f.target || f.duration || f.saving_throw || f.spell_resistance) {
+                statsHtml = `
+                <div class="spell-stats">
                     ${f.casting_time ? `<div><b>Время:</b> ${escapeHtml(f.casting_time)}</div>` : ''}
+                    ${f.components ? `<div><b>Компоненты:</b> ${escapeHtml(f.components)}</div>` : ''}
                     ${f.range ? `<div><b>Дистанция:</b> ${escapeHtml(f.range)}</div>` : ''}
+                    ${f.target ? `<div><b>Цель:</b> ${escapeHtml(f.target)}</div>` : ''}
                     ${f.duration ? `<div><b>Длительность:</b> ${escapeHtml(f.duration)}</div>` : ''}
+                    ${f.saving_throw ? `<div><b>Испытание:</b> ${escapeHtml(f.saving_throw)}</div>` : ''}
+                    ${f.spell_resistance ? `<div><b>Устойчивость к магии:</b> ${escapeHtml(f.spell_resistance)}</div>` : ''}
                 </div>`;
             }
-            return `<div class="spell-card"><h2>${escapeHtml(title)}${nameEn}${levelText}</h2>
+
+            return `<div class="spell-card">
+                <h2>${escapeHtml(title)}${nameEn}${levelText}</h2>
                 ${f.school ? `<div class="spell-school"><b>Школа:</b> ${escapeHtml(f.school)}</div>` : ''}
+                ${f.circle ? `<div class="spell-circle"><b>Круг:</b> ${escapeHtml(f.circle)}</div>` : ''}
                 ${statsHtml}
                 <div class="spell-desc">${formatDescription(f.description)}</div>
+                ${f.source ? `<div class="source-line"><b>Источник:</b> ${escapeHtml(f.source)}</div>` : ''}
             </div>`;
         }
 
@@ -97,8 +127,6 @@
         function renderContent() {
             if (!bookName) return;
             
-            // Фильтруем массивы по названию книги
-            // Используем includes(), чтобы находило, даже если в JSON написано "Кровь ковена (Blood of the Coven)"
             const fFeats = allFeats.filter(x => x.source && x.source.includes(bookName));
             const fTraits = allTraits.filter(x => x.source && x.source.includes(bookName));
             const fSpells = allSpells.filter(x => x.source && x.source.includes(bookName));
@@ -134,7 +162,7 @@
             }
         }
 
-        // Загрузка всех данных параллельно
+        // Загрузка данных
         if (bookName) {
             Promise.all([
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
@@ -152,14 +180,11 @@
             listEl.textContent = 'Книга не выбрана. Вернитесь в меню.';
         }
 
-        // Обработка кликов по вкладкам
+        // Клики по вкладкам
         tabsEl.addEventListener('click', (e) => {
             if (e.target.classList.contains('tab-btn')) {
-                // Убираем активный класс у всех кнопок
                 document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-                // Добавляем нажатой
                 e.target.classList.add('active');
-                // Меняем текущую вкладку и перерисовываем
                 currentTab = e.target.getAttribute('data-target');
                 renderContent();
             }
