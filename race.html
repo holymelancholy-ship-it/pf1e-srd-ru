@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <title>Народ — Pathfinder 1e</title>
+    <!-- Подключаем общие стили -->
     <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
 
+    <!-- Левое меню -->
     <div id="sidebar"></div>
 
+    <!-- Основной контент -->
     <div class="content" id="race-content">
         <p>Загрузка...</p>
     </div>
 
+    <!-- Скрипт меню -->
     <script src="nav.js"></script>
+
+    <!-- Скрипт загрузки данных народа -->
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const raceId = urlParams.get('race');
@@ -27,7 +32,7 @@
                     return r.json();
                 })
                 .then(race => {
-                    // Блок лора (обернут в article-text для красной строки и ширины)
+                    // 1. Блок лора (используем article-text для красной строки и выравнивания)
                     let loreHtml = `
                         <div class="article-text">
                             <h3>Описание</h3><p>${race.description}</p>
@@ -38,6 +43,7 @@
                         </div>
                     `;
 
+                    // 2. Блок с именами
                     let namesHtml = `
                         <div class="names-block">
                             <p><b>Примеры мужских имен:</b> ${race.names_male}</p>
@@ -45,22 +51,35 @@
                         </div>
                     `;
 
+                    // 3. Стандартные расовые черты
                     let traitsHtml = race.traits_standard.map(t => `
-                        <div class="trait-item"><b>${t.name}:</b> ${t.desc}</div>
+                        <div class="trait-item">
+                            <b>${t.name_ru}</b>${t.name_en ? ` <span class="name-en">(${t.name_en})</span>` : ''}${t.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${t.source}</span>` : ''}: ${t.desc}
+                        </div>
                     `).join('');
 
+                    // 4. Альтернативные расовые черты
                     let altTraitsHtml = race.traits_alternate.map(t => `
-                        <div class="trait-item"><b>${t.name}:</b> ${t.desc}</div>
+                        <div class="trait-item">
+                            <b>${t.name_ru}</b>${t.name_en ? ` <span class="name-en">(${t.name_en})</span>` : ''}${t.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${t.source}</span>` : ''}: ${t.desc}
+                        </div>
                     `).join('');
 
+                    // 5. Предпочитаемые классы (Бонусы)
                     let favoredHtml = race.favored_class_options.map(fc => `
-                        <div class="trait-item"><b>${fc.class}:</b> ${fc.bonus}</div>
+                        <div class="trait-item">
+                            <b>${fc.class}</b>${fc.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${fc.source}</span>` : ''}: ${fc.bonus}
+                        </div>
                     `).join('');
 
+                    // 6. Роли классов (Авантюристы)
                     let rolesHtml = race.class_roles.map(cr => `
-                        <div class="class-role-item"><b>${cr.class}:</b> ${cr.desc}</div>
+                        <div class="class-role-item">
+                            <b>${cr.class}</b>${cr.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${cr.source}</span>` : ''}: ${cr.desc}
+                        </div>
                     `).join('');
 
+                    // Собираем всю страницу
                     contentEl.innerHTML = `
                         <div class="race-header">
                             <h1>${race.name_ru} <span class="race-name-en">(${race.name_en})</span> <span class="source-badge">${race.source}</span></h1>
@@ -73,15 +92,17 @@
                         <h2>Штрихи народа</h2>
                         <div>${traitsHtml}</div>
 
-                        <h2>Альтернативные штрихи народа</h2>
+                        <h2>Альтернативные штрихи народа <span class="source-badge" style="font-size:0.6em; vertical-align: middle; background: #7f8c8d;">APG / ARG</span></h2>
                         <div>${altTraitsHtml}</div>
 
-                        <h2>Предпочитаемые классы</h2>
+                        <h2>Предпочитаемые классы <span class="source-badge" style="font-size:0.6em; vertical-align: middle; background: #7f8c8d;">ARG</span></h2>
                         <div>${favoredHtml}</div>
 
-                        <h2>Авантюристы</h2>
+                        <h2>Авантюристы <span class="source-badge" style="font-size:0.6em; vertical-align: middle; background: #7f8c8d;">APG</span></h2>
                         <div class="class-roles-list">${rolesHtml}</div>
                     `;
+                    
+                    // Меняем заголовок вкладки браузера
                     document.title = `${race.name_ru} — Pathfinder 1e`;
                 })
                 .catch(err => {
