@@ -18,22 +18,18 @@
 
     <script src="nav.js"></script>
 
+       <!-- Подключаем генератор карточек -->
+    <script src="cards.js"></script>
+
     <script>
         const listEl = document.getElementById('list');
         const searchEl = document.getElementById('search');
         const countEl = document.getElementById('count');
         let feats = [];
 
-        function escapeHtml(s) {
-            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
-
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
             
-            // Я переименовал "shown" в "filteredItems"
             const filteredItems = q
                 ? feats.filter(f =>
                     (f.name_ru || '').toLowerCase().includes(q) ||
@@ -52,49 +48,14 @@
                 return;
             }
 
-            listEl.innerHTML = filteredItems.map(f => {
-                const title = f.name_ru || f.name_en || 'Без названия';
-                const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-
-                const metaParts = [];
-                if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
-                if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
-                const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
-
-                const prereq = f.prerequisites ? `<p><span class="label">Требования:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
-                const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
-                const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
-                const normal = f.normal ? `<p><span class="label">Обычно:</span> ${escapeHtml(f.normal)}</p>` : '';
-                const special = f.special ? `<p><span class="label">Особое:</span> ${escapeHtml(f.special)}</p>` : '';
-
-                return `<div class="feat">
-                    <h2>${escapeHtml(title)}</h2>
-                    ${nameEn}
-                    ${meta}
-                    ${prereq}
-                    ${desc}
-                    ${benefit}
-                    ${normal}
-                    ${special}
-                </div>`;
-            }).join('');
+            // Вызываем общую функцию!
+            listEl.innerHTML = filteredItems.map(createFeatCard).join('');
         }
 
-        fetch('data/feats.json')
-            .then(r => {
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                return r.json();
-            })
-            .then(data => {
-                if (Array.isArray(data)) feats = data;
-                else if (data && typeof data === 'object' && data.name_ru) feats = [data];
-                else if (data && typeof data === 'object') feats = Object.values(data);
-                else throw new Error('Неожиданный формат JSON');
-                render();
-            })
-            .catch(err => {
-                listEl.textContent = 'Не удалось загрузить feats.json: ' + err.message;
-            });
+        fetch('data/feats.json').then(r => r.json()).then(data => {
+            feats = Array.isArray(data) ? data : Object.values(data);
+            render();
+        }).catch(err => { listEl.textContent = 'Ошибка: ' + err.message; });
 
         searchEl.addEventListener('input', e => render(e.target.value));
     </script>
