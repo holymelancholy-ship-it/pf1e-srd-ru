@@ -37,7 +37,7 @@
 
     <script src="nav.js"></script>
 
-    <script>
+        <script>
         const urlParams = new URLSearchParams(window.location.search);
         const categoryType = urlParams.get('type');
         
@@ -52,7 +52,6 @@
         } else {
             pageTitle.textContent = categoryType;
 
-            // Загружаем каталог книг и переведенные данные одновременно
             Promise.all([
                 fetch('data/books.json').then(r => r.json()).catch(() => ({})),
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
@@ -60,45 +59,50 @@
                 fetch('data/spells.json').then(r => r.json()).catch(() => [])
             ]).then(([booksData, feats, traits, spells]) => {
                 
-                // 1. Получаем список книг для текущей категории
                 const categoryBooks = booksData[categoryType] || [];
                 
-                // 2. Собираем все уникальные источники из переводов (например: "Кровь ковена (Blood of the Coven)")
                 const allTranslatedData = [...feats, ...traits, ...spells];
                 const translatedSources = new Set();
                 allTranslatedData.forEach(item => {
                     if (item.source) translatedSources.add(item.source);
                 });
 
-                // 3. Ищем совпадения. Если английское название книги есть в источнике перевода — считаем её активной.
                 const activeBooks = [];
                 categoryBooks.forEach(book => {
-                    // Проверяем, есть ли название книги (на англ) в каком-либо из переведенных источников
+                    // Ищем книгу по английскому названию в источниках переводов
                     const hasTranslation = Array.from(translatedSources).some(source => 
                         source.toLowerCase().includes(book.title.toLowerCase())
                     );
-                    
                     if (hasTranslation) {
                         activeBooks.push(book);
                     }
                 });
 
-                // Отрисовываем активные книги
+                // Функция для красивого вывода названия в одну строку
+                const formatTitle = (book) => {
+                    if (book.name_ru && book.name_ru.trim() !== "") {
+                        return `${book.name_ru} <span style="font-size: 0.85em; opacity: 0.7; font-style: italic; font-weight: normal; white-space: nowrap;">(${book.title})</span>`;
+                    }
+                    return book.title;
+                };
+
+                // Отрисовка активных книг (доступные переводы)
                 if (activeBooks.length > 0) {
                     activeBooksEl.innerHTML = activeBooks.map(book => `
-                        <a href="book.html?book=${encodeURIComponent(book.title)}" class="active-book-card">
-                            ${book.title} <span class="abbr-badge" style="background:#fff; color:#2980b9;">${book.abbr}</span>
+                        <a href="book.html?book=${encodeURIComponent(book.title)}&name_ru=${encodeURIComponent(book.name_ru || '')}" class="active-book-card">
+                            <span style="display: flex; align-items: center; gap: 5px;">${formatTitle(book)}</span>
+                            <span class="abbr-badge" style="background:#fff; color:#2980b9; margin-left: 10px;">${book.abbr}</span>
                         </a>
                     `).join('');
                 } else {
                     activeBooksEl.innerHTML = '<p>В этой категории пока нет переведенных книг.</p>';
                 }
 
-                // Отрисовываем полный список книг категории
+                // Отрисовка всех книг серии
                 if (categoryBooks.length > 0) {
                     allBooksEl.innerHTML = categoryBooks.map(book => `
-                        <div class="all-book-item">
-                            <span>${book.title}</span>
+                        <div class="all-book-item" style="display: flex; justify-content: space-between; align-items: center; gap: 15px;">
+                            <span style="display: flex; align-items: center; gap: 5px;">${formatTitle(book)}</span>
                             <span class="abbr-badge">${book.abbr}</span>
                         </div>
                     `).join('');
