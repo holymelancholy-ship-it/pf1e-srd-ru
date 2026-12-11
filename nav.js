@@ -12,16 +12,15 @@ document.addEventListener("DOMContentLoaded", function() {
         <nav class="side-nav">
             <a href="index.html" ${activeClass('index.html')}>Главная</a>
 
-            <!-- СПИСОК КНИГ -->
+               <!-- СПИСОК КНИГ -->
             <details>
                 <summary>Список книг</summary>
                 <div class="nested-links">
-                    <a href="#">Pathfinder RPG</a>
-                    <a href="#">Player Companion</a>
-                    <a href="#">Campaign Setting</a>
-                    <a href="#">Adventure Path</a>
-                    <a href="#">Modules</a>
-                    <a href="#">Pathfinder Society</a>
+                    <a href="category.html?type=Pathfinder RPG">Pathfinder RPG</a>
+                    <a href="category.html?type=Player Companion">Player Companion</a>
+                    <a href="category.html?type=Campaign Setting">Campaign Setting</a>
+                    <a href="category.html?type=Adventure Path">Adventure Path</a>
+                    <a href="category.html?type=Modules">Modules</a>
                 </div>
             </details>
 
