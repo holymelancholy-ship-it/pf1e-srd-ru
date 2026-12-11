@@ -5,7 +5,7 @@ body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #222;
-    line-height: 1.5;
+    line-height: 1.45;
     display: flex;
     background-color: #fff;
 }
@@ -14,7 +14,7 @@ body {
    2. ЛЕВАЯ ПАНЕЛЬ (САЙДБАР)
    ========================================================================== */
 #sidebar {
-    width: 280px; /* Чуть шире, чтобы влезали длинные названия */
+    width: 280px;
     height: 100vh;
     position: fixed;
     top: 0;
@@ -40,399 +40,145 @@ body {
 }
 
 /* --- Навигация --- */
-.side-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-/* Общие стили для ссылок и заголовков (summary) */
+.side-nav { display: flex; flex-direction: column; gap: 4px; }
 .side-nav a, .side-nav summary {
-    display: block;
-    width: 100%;
-    padding: 10px 12px;
-    color: #bdc3c7;
-    text-decoration: none;
-    border-radius: 4px;
-    cursor: pointer;
-    box-sizing: border-box;
-    transition: all 0.2s ease;
+    display: block; width: 100%; padding: 10px 12px; color: #bdc3c7;
+    text-decoration: none; border-radius: 4px; cursor: pointer;
+    box-sizing: border-box; transition: all 0.2s ease;
 }
-
-.side-nav a:hover, .side-nav summary:hover {
-    background: #34495e;
-    color: white;
-}
-
-/* Настройки для выпадающих списков */
-.side-nav details {
-    display: block;
-    width: 100%;
-}
-
+.side-nav a:hover, .side-nav summary:hover { background: #34495e; color: white; }
+.side-nav details { display: block; width: 100%; }
 .side-nav summary {
-    list-style: none;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    list-style: none; font-weight: bold; display: flex; justify-content: space-between; align-items: center;
 }
-
-.side-nav summary::-webkit-details-marker {
-    display: none; /* Убираем стандартный треугольник */
-}
-
-/* Плюсики и минусы */
-.side-nav summary::after {
-    content: "+";
-    color: #7f8c8d;
-    font-size: 1.2em;
-    line-height: 1;
-}
-
-.side-nav details[open] > summary::after {
-    content: "−";
-}
-
-/* Контейнер для вложенных ссылок (чтобы они шли строго друг под другом) */
+.side-nav summary::-webkit-details-marker { display: none; }
+.side-nav summary::after { content: "+"; color: #7f8c8d; font-size: 1.2em; line-height: 1; }
+.side-nav details[open] > summary::after { content: "−"; }
 .nested-links {
-    display: flex;
-    flex-direction: column; 
-    padding-left: 10px;
-    border-left: 1px solid #34495e;
-    margin: 5px 0 5px 15px; /* Отступ слева для иерархии */
+    display: flex; flex-direction: column; padding-left: 10px;
+    border-left: 1px solid #34495e; margin: 5px 0 5px 15px;
 }
-
-.side-nav details a {
-    padding: 8px 12px;
-    font-size: 0.95em;
-    font-weight: normal;
-}
-
-/* Вложенные details (например, внутри Снаряжения) */
-.nested-links details {
-    margin-top: 2px;
-}
-
-.nested-links details summary {
-    padding: 8px 12px;
-    font-size: 0.95em;
-}
-
-/* Подсветка активной страницы */
-.side-nav a.active {
-    background: #2980b9;
-    color: white;
-    font-weight: bold;
-}
-
-/* Заглушки (ссылки, которые еще не работают) */
+.side-nav details a { padding: 8px 12px; font-size: 0.95em; font-weight: normal; }
+.nested-links details { margin-top: 2px; }
+.nested-links details summary { padding: 8px 12px; font-size: 0.95em; }
+.side-nav a.active { background: #2980b9; color: white; font-weight: bold; }
 .side-nav a[href="#"], .disabled-link {
-    color: #7f8c8d;
-    cursor: default;
-    font-size: 0.95em;
-    padding: 8px 12px;
-    display: block;
+    color: #7f8c8d; cursor: default; font-size: 0.95em; padding: 8px 12px; display: block;
 }
-
-.side-nav a[href="#"]:hover {
-    background: transparent;
-    color: #7f8c8d;
-}
+.side-nav a[href="#"]:hover { background: transparent; color: #7f8c8d; }
 
 /* ==========================================================================
-   3. ОСНОВНОЙ КОНТЕНТ И ГЛОБАЛЬНАЯ ТИПОГРАФИКА
+   3. ОСНОВНОЙ КОНТЕНТ И ТИПОГРАФИКА
    ========================================================================== */
 .content {
-    margin-left: 280px;
-    padding: 1.5em 3em;
-    width: calc(100% - 280px);
-    max-width: 1300px;
-    box-sizing: border-box;
-    flex: 1;
+    margin-left: 280px; padding: 1.5em 3em;
+    width: calc(100% - 280px); max-width: 1300px;
+    box-sizing: border-box; flex: 1;
 }
 
-/* Заголовки */
 .content h1 {
-    border-bottom: 2px solid #333;
-    padding-bottom: 0.1em;
-    margin-top: 0;
-    margin-bottom: 0.6em;
-    color: #2c3e50;
-    line-height: 1.2;
-    font-size: 2em;
+    border-bottom: 2px solid #333; padding-bottom: 0.1em;
+    margin-top: 0; margin-bottom: 0.6em; color: #2c3e50;
+    line-height: 1.2; font-size: 2em;
 }
-
 .content h2 {
-    margin-top: 1em;
-    margin-bottom: 0.4em;
-    font-size: 1.4em;
-    color: #2c3e50;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 3px;
+    margin-top: 1em; margin-bottom: 0.4em; font-size: 1.4em;
+    color: #2c3e50; border-bottom: 1px solid #ccc; padding-bottom: 3px;
 }
+.content h3 { margin-top: 0.8em; margin-bottom: 0.1em; font-size: 1.15em; color: #2980b9; }
 
-.content h3 {
-    margin-top: 0.8em;
-    margin-bottom: 0.1em;
-    font-size: 1.15em;
-    color: #2980b9;
-}
+/* Базовые абзацы */
+.content p { margin-top: 0; margin-bottom: 0.3em !important; line-height: 1.45; }
 
-/* Базовый абзац (для карточек и обычного текста) */
-.content p {
-    margin-top: 0;
-    margin-bottom: 0.3em !important; /* Убираем огромные отступы браузера */
-    line-height: 1.4;
-}
-
-/* СПЕЦИАЛЬНЫЙ КЛАСС ДЛЯ КНИЖНОГО ТЕКСТА (с красной строкой) */
+/* Книжный текст с красной строкой */
 .article-text p {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important; /* В книжном тексте абзацы идут вплотную */
-    text-align: justify;
-    hyphens: auto;
-    text-indent: 1.5em; /* Красная строка */
+    margin-top: 0 !important; margin-bottom: 0 !important;
+    text-align: justify; hyphens: auto; text-indent: 1.5em;
 }
 
 /* Списки */
-.content ul, .content ol {
-    margin-top: 0.3em;
-    margin-bottom: 0.8em;
-    padding-left: 1.5em;
-}
-
-.content li {
-    margin-bottom: 0.3em;
-    line-height: 1.45;
-}
+.content ul, .content ol { margin-top: 0.3em; margin-bottom: 0.8em; padding-left: 1.5em; }
+.content li { margin-bottom: 0.3em; line-height: 1.45; }
 
 /* ==========================================================================
    4. ЭЛЕМЕНТЫ УПРАВЛЕНИЯ (ПОИСК)
    ========================================================================== */
 #search {
-    width: 100%;
-    padding: 0.5em 1em;
-    font-size: 0.95em;
-    margin-bottom: 0.5em;
-    box-sizing: border-box;
-    border: 2px solid #ccc;
-    border-radius: 6px;
-    transition: border-color 0.2s;
+    width: 100%; padding: 0.5em 1em; font-size: 0.95em; margin-bottom: 0.5em;
+    box-sizing: border-box; border: 2px solid #ccc; border-radius: 6px; transition: border-color 0.2s;
 }
+#search:focus { border-color: #2980b9; outline: none; }
+#count { font-size: 0.85em; color: #777; margin-bottom: 10px; }
+.error { color: #b00; font-weight: bold; }
 
-#search:focus {
-    border-color: #2980b9;
-    outline: none;
-}
-
-#count {
-    font-size: 0.85em;
-    color: #777;
-    margin-bottom: 10px;
-}
 /* ==========================================================================
-   5. КАРТОЧКИ (ЧЕРТЫ И ШТРИХИ)
+   5. КАРТОЧКИ (ЧЕРТЫ, ШТРИХИ, ЗАКЛИНАНИЯ - из cards.js)
    ========================================================================== */
 .feat, .trait {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 1.2em 1.5em;
-    margin-bottom: 1.5em;
-    background: #fafafa;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #ddd; border-radius: 8px; padding: 1.2em 1.5em;
+    margin-bottom: 1.5em; background: #fafafa; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
+.feat h2, .trait h2 { margin: 0 0 0.2em; font-size: 1.3em; color: #2c3e50; }
+.name-en { color: #555; font-style: italic; font-size: 0.95em; margin-bottom: 0.6em; }
+.meta { color: #666; font-size: 0.9em; margin-bottom: 0.8em; padding-bottom: 0.8em; border-bottom: 1px dashed #ccc; }
+.meta span { margin-right: 1.5em; display: inline-block; }
+.label { font-weight: bold; color: #333; }
+.feat p, .trait p { margin: 0.5em 0; }
 
-.feat h2, .trait h2 {
-    margin: 0 0 0.2em;
-    font-size: 1.3em;
-    color: #2c3e50;
-}
-
-.name-en {
-    color: #555;
-    font-style: italic;
-    font-size: 0.95em;
-    margin-bottom: 0.6em;
-}
-
-.meta {
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 0.8em;
-    padding-bottom: 0.8em;
-    border-bottom: 1px dashed #ccc;
-}
-
-.meta span {
-    margin-right: 1.5em;
-    display: inline-block;
-}
-
-.label {
-    font-weight: bold;
-    color: #333;
-}
-
-.feat p, .trait p {
-    margin: 0.5em 0;
-}
-
-/* ==========================================================================
-   6. КАРТОЧКИ ЗАКЛИНАНИЙ
-   ========================================================================== */
 .spell-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 1.5em;
-    margin-bottom: 1.5em;
-    background: #fff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    border: 1px solid #ddd; border-radius: 8px; padding: 1.5em;
+    margin-bottom: 1.5em; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.08);
 }
-
-.spell-card h2 {
-    margin: 0 0 0.5em 0;
-    font-size: 1.4em;
-    color: #2c3e50;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 0.3em;
-}
-
-.spell-level {
-    color: #a00;
-    font-weight: bold;
-    font-size: 0.85em;
-    background: #ffeaea;
-    padding: 2px 6px;
-    border-radius: 4px;
-    vertical-align: middle;
-}
-
-.spell-school, .spell-circle {
-    font-size: 0.95em;
-    margin-bottom: 0.3em;
-    color: #333;
-}
-
+.spell-card h2 { margin: 0 0 0.5em 0; font-size: 1.4em; color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 0.3em; }
+.spell-level { color: #a00; font-weight: bold; font-size: 0.85em; background: #ffeaea; padding: 2px 6px; border-radius: 4px; vertical-align: middle; }
+.spell-school, .spell-circle { font-size: 0.95em; margin-bottom: 0.3em; color: #333; }
 .spell-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6em;
-    margin: 1.2em 0;
-    font-size: 0.9em;
-    background: #f4f6f8;
-    padding: 1em 1.2em;
-    border-radius: 6px;
-    border-left: 4px solid #2980b9;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; margin: 1.2em 0;
+    font-size: 0.9em; background: #f4f6f8; padding: 1em 1.2em; border-radius: 6px; border-left: 4px solid #2980b9;
 }
-
-.spell-stats div {
-    color: #444;
-}
-
-.spell-desc {
-    line-height: 1.6;
-    margin-top: 1em;
-    color: #333;
-}
-
-.source-line {
-    margin-top: 1.5em;
-    font-size: 0.85em;
-    color: #777;
-    font-style: italic;
-    text-align: right;
-    border-top: 1px solid #eee;
-    padding-top: 0.8em;
-}
+.spell-stats div { color: #444; }
+.spell-desc { line-height: 1.6; margin-top: 1em; color: #333; }
+.source-line { margin-top: 1.5em; font-size: 0.85em; color: #777; font-style: italic; text-align: right; border-top: 1px solid #eee; padding-top: 0.8em; }
 
 /* ==========================================================================
-   7. ГЛАВНАЯ СТРАНИЦА (СЕТКА КАРТОЧЕК)
+   6. ВКЛАДКИ (book.html)
    ========================================================================== */
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5em;
-    margin-top: 2em;
-}
-
-.card {
-    border: 2px solid #eee;
-    border-radius: 8px;
-    padding: 1.5em;
-    background: #fafafa;
-    text-align: center;
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.card:hover {
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-    border-color: #2980b9;
-    transform: translateY(-3px);
-    background: #fff;
-}
-
-.card h2 {
-    margin-top: 0;
-    color: #2980b9;
-    margin-bottom: 0.5em;
-}
-
-.card p {
-    color: #555;
-    font-size: 0.95em;
-    margin: 0;
-}
-
-/* ==========================================================================
-   8. СТРАНИЦА ЛИЦЕНЗИИ
-   ========================================================================== */
-.ogl-text {
-    font-size: 0.95em;
-    color: #444;
-}
-.ogl-text p {
-    margin: 0.8em 0;
-}
-
-
-
-
-
-/* --- Вкладки (Tabs) --- */
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 2em;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 1em;
-}
-
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2em; border-bottom: 2px solid #eee; padding-bottom: 1em; }
 .tab-btn {
-    padding: 10px 20px;
-    font-size: 1em;
-    background: #f4f6f8;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    cursor: pointer;
-    color: #333;
-    font-weight: bold;
-    transition: all 0.2s ease;
+    padding: 10px 20px; font-size: 1em; background: #f4f6f8; border: 1px solid #ccc;
+    border-radius: 6px; cursor: pointer; color: #333; font-weight: bold; transition: all 0.2s ease;
 }
+.tab-btn:hover { background: #e0e0e0; }
+.tab-btn.active { background: #2980b9; color: white; border-color: #2980b9; box-shadow: 0 2px 5px rgba(41, 128, 185, 0.3); }
 
-.tab-btn:hover {
-    background: #e0e0e0;
-}
+/* ==========================================================================
+   7. КАТЕГОРИИ И СПИСОК КНИГ (category.html)
+   ========================================================================== */
+.active-books-grid { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 2em; }
+.active-book-card { background: #2980b9; color: white; padding: 15px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.2s; display: flex; align-items: center; gap: 10px; }
+.active-book-card:hover { background: #1c5980; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.all-books-list { display: flex; flex-wrap: wrap; gap: 10px; opacity: 0.7; }
+.all-book-item { background: #f4f6f8; padding: 8px 15px; border-radius: 6px; border-left: 4px solid #bdc3c7; display: flex; align-items: center; gap: 10px; font-size: 0.9em; }
+.abbr-badge { background: #2c3e50; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
 
-.tab-btn.active {
-    background: #2980b9;
-    color: white;
-    border-color: #2980b9;
-    box-shadow: 0 2px 5px rgba(41, 128, 185, 0.3);
-}
+/* ==========================================================================
+   8. НАРОДЫ (races.html)
+   ========================================================================== */
+.race-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.race-item { background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: space-between; transition: 0.2s; text-decoration: none; }
+.race-item:hover { border-color: #2980b9; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.race-name { font-weight: 600; font-size: 0.9em; color: #2c3e50; white-space: nowrap; }
+.race-abbr { background: #2c3e50; color: white; padding: 2px 5px; border-radius: 4px; font-size: 0.7em; font-weight: bold; flex-shrink: 0; margin-left: 8px; }
+
+/* ==========================================================================
+   9. КАРТОЧКА НАРОДА (race.html)
+   ========================================================================== */
+.race-header { border-bottom: 2px solid #333; padding-bottom: 0.2em; margin-bottom: 0.5em; }
+.race-header h1 { margin: 0; border: none; padding: 0; font-size: 2.2em; }
+.race-name-en { color: #666; font-style: italic; font-size: 0.6em; font-weight: normal; margin-left: 10px; }
+.source-badge { display: inline-block; background: #2c3e50; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-left: 10px; vertical-align: middle; }
+.race-intro { font-style: italic; color: #444; margin-top: 0.5em; margin-bottom: 1em; text-align: justify; line-height: 1.45; }
+.trait-item, .class-role-item { margin-bottom: 0.4em; line-height: 1.45; }
+.trait-item b, .class-role-item b { color: #2c3e50; }
+.names-block { background: #f4f6f8; padding: 0.6em 1em; border-radius: 6px; margin-top: 0.5em; margin-bottom: 1em; }
+.names-block p { margin: 0.1em 0; }
