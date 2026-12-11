@@ -16,9 +16,9 @@
         <div id="list" class="error">Загрузка...</div>
     </div>
 
+    <!-- Скрипт меню -->
     <script src="nav.js"></script>
-
-       <!-- Подключаем генератор карточек -->
+    <!-- Подключаем общий генератор карточек -->
     <script src="cards.js"></script>
 
     <script>
@@ -48,14 +48,23 @@
                 return;
             }
 
-            // Вызываем общую функцию!
+            // Вызываем функцию из cards.js
             listEl.innerHTML = filteredItems.map(createFeatCard).join('');
+            listEl.classList.remove('error');
         }
 
-        fetch('data/feats.json').then(r => r.json()).then(data => {
-            feats = Array.isArray(data) ? data : Object.values(data);
-            render();
-        }).catch(err => { listEl.textContent = 'Ошибка: ' + err.message; });
+        fetch('data/feats.json')
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(data => {
+                feats = Array.isArray(data) ? data : Object.values(data);
+                render();
+            })
+            .catch(err => {
+                listEl.textContent = 'Не удалось загрузить feats.json: ' + err.message;
+            });
 
         searchEl.addEventListener('input', e => render(e.target.value));
     </script>
