@@ -5,18 +5,34 @@
     <title>Народы — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Компактные карточки специально для народов */
+        /* Выравнивание текста по ширине с переносами */
+        .intro-text {
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 2.5em;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto; /* Автоматические переносы слов, чтобы убрать дыры */
+        }
+        .intro-text p {
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        /* Компактная сетка */
         .race-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Уменьшили ширину карточек */
+            gap: 10px;
             margin-top: 20px;
         }
+
+        /* Компактные плашки */
         .race-item {
-            background: #fafafa;
-            border: 1px solid #e0e0e0;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 10px 14px;
+            padding: 10px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -24,18 +40,16 @@
         }
         .race-item:hover {
             border-color: #2980b9;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
         .race-name {
             font-weight: 600;
             font-size: 0.95em;
             color: #2c3e50;
-        }
-        .race-name-en {
-            font-size: 0.8em;
-            color: #888;
-            font-style: italic;
-            margin-left: 5px;
+            white-space: nowrap; /* Запрещаем перенос названия на новую строку */
+            overflow: hidden;
+            text-overflow: ellipsis; /* Если название слишком длинное, будет троеточие... */
         }
         .race-abbr {
             background: #2c3e50;
@@ -47,10 +61,10 @@
             flex-shrink: 0;
             margin-left: 8px;
         }
-        .intro-text {
-            line-height: 1.7;
-            color: #444;
-            margin-bottom: 2em;
+        
+        /* Фикс отступа заголовка */
+        .content h1 {
+            margin-bottom: 1em;
         }
     </style>
 </head>
@@ -61,7 +75,7 @@
     <div class="content">
         <h1>Народы</h1>
         
-        <!-- Вводный текст, скопированный со страницы pathfinder.family/race -->
+        <!-- Вводный текст -->
         <div class="intro-text">
             <p>Народы в ролевой игре Pathfinder — от крепких дварфов до благородных эльфов — это пестрая смесь культур, нравов, обличий и размеров. Следующий шаг в создании вашего персонажа после определения значения базовых характеристик — выбор народа, к которому он относится.</p>
             <p>Выбор народа, к которому относится ваш персонаж, — одно из важнейших решений, принимаемых вами при его создании. По мере роста могущества персонажа вы можете разнообразить его способности, добавляя уровни новых классов, дополнительные черты и умения. Но изменить народ, к которому относится герой, вы не сможете (если только в ход не пойдет какая-нибудь необычная магия вроде реинкарнации).</p>
@@ -74,6 +88,7 @@
         <h2>Список народов</h2>
         <input type="text" id="search" placeholder="Поиск по названию...">
         <div id="count"></div>
+        
         <div id="list" class="race-grid">
             <p>Загрузка...</p>
         </div>
@@ -105,15 +120,13 @@
                 return;
             }
 
+            // Отрисовываем БЕЗ английского названия
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
-                const nameEn = (f.name_ru && f.name_en) ? `<span class="race-name-en">(${f.name_en})</span>` : '';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
                 
                 return `<div class="race-item">
-                    <div>
-                        <span class="race-name">${title}</span>${nameEn}
-                    </div>
+                    <span class="race-name" title="${title}">${title}</span>
                     ${sourceBadge}
                 </div>`;
             }).join('');
