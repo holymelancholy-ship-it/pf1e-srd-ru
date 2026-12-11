@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг — Pathfinder 1e</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar"></div>
+
+    <div class="content">
+        <h1>Список книг</h1>
+        <p>Полный каталог книг Pathfinder с официальными аббревиатурами.</p>
+        
+        <div id="books-container" class="error">Загрузка каталога...</div>
+    </div>
+
+    <script src="nav.js"></script>
+    <script>
+        fetch('data/books.json')
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(data => {
+                const container = document.getElementById('books-container');
+                container.classList.remove('error');
+                
+                let html = '';
+                for (const [category, books] of Object.entries(data)) {
+                    html += `<h2 style="margin-top: 2em; border-bottom: 2px solid #2980b9; padding-bottom: 5px;">${category}</h2>`;
+                    html += '<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">';
+                    books.forEach(book => {
+                        html += `
+                            <div style="background: #f4f6f8; padding: 8px 15px; border-radius: 6px; border-left: 4px solid #3498db; display: flex; align-items: center; gap: 10px;">
+                                <span style="font-weight: 500;">${book.title}</span>
+                                <span style="background: #2c3e50; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.8em; font-weight: bold;">${book.abbr}</span>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                container.innerHTML = html;
+            })
+            .catch(err => {
+                document.getElementById('books-container').textContent = 'Не удалось загрузить каталог: ' + err.message;
+            });
+    </script>
+</body>
+</html>
