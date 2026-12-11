@@ -12,17 +12,8 @@ document.addEventListener("DOMContentLoaded", function() {
         <nav class="side-nav">
             <a href="index.html" ${activeClass('index.html')}>Главная</a>
 
-               <!-- СПИСОК КНИГ -->
-            <details>
-                <summary>Список книг</summary>
-                <div class="nested-links">
-                    <a href="category.html?type=Pathfinder RPG">Pathfinder RPG</a>
-                    <a href="category.html?type=Player Companion">Player Companion</a>
-                    <a href="category.html?type=Campaign Setting">Campaign Setting</a>
-                    <a href="category.html?type=Adventure Path">Adventure Path</a>
-                    <a href="category.html?type=Modules">Modules</a>
-                </div>
-            </details>
+            <!-- СПИСОК КНИГ -->
+            <a href="books.html" ${activeClass('books.html')}>Список книг</a>
 
             <!-- СОЗДАНИЕ -->
             <details ${['feats.html', 'traits.html', 'spells.html'].includes(currentPath) ? 'open' : ''}>
