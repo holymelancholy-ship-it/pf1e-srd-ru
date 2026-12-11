@@ -146,9 +146,12 @@ body {
 .content {
     margin-left: 280px;
     padding: 1.5em 3em;
-    max-width: 1300px; /* УВЕЛИЧИЛИ ШИРИНУ на ~30% (было 1000px) */
-    flex: 1;
+    /* Блок будет занимать всю доступную ширину минус отступы */
+    width: calc(100% - 280px); 
+    /* Но не более 1400px (чтобы строки не были слишком длинными) */
+    max-width: 1400px; 
     box-sizing: border-box;
+    flex: 1;
 }
 
 .content h1 {
