@@ -5,40 +5,35 @@
     <title>Народы — Pathfinder 1e</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Убираем огромный отступ после заголовка H1 и делаем полосу ближе к тексту */
-        .content h1 {
-            margin-bottom: 0.3em;
-            padding-bottom: 0.2em;
-            border-bottom-width: 1px; /* Сделал полосу чуть тоньше, как в книгах */
-        }
-
-        /* Настройки текста */
+        /* --- Локальные стили только для страницы народов --- */
+        
+        /* Вводный текст */
         .intro-text {
-            line-height: 1.5; /* Чуть плотнее межстрочный интервал */
+            line-height: 1.5;
             color: #333;
-            margin-top: 1em; /* Отступ от полосы до текста */
-            margin-bottom: 2em;
-            text-align: justify;
+            margin-top: 0.5em; /* Небольшой отступ от заголовка */
+            margin-bottom: 1.5em;
+            text-align: justify; /* Выравнивание по ширине */
             text-justify: inter-word;
-            hyphens: auto;
+            hyphens: auto; /* Автоматические переносы */
         }
 
-        /* Каждый новый абзац с красной строкой, без разрывов между ними */
+        /* Красная строка для каждого абзаца, без отступов между ними */
         .intro-text p {
             margin-top: 0;
-            margin-bottom: 0; /* Убираем разрыв между абзацами */
-            text-indent: 1.5em; /* Красная строка (отступ первой строки) */
+            margin-bottom: 0;
+            text-indent: 1.5em; 
         }
 
-        /* Компактная сетка */
+        /* Компактная сетка для плашек */
         .race-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 15px;
         }
 
-        /* Компактные плашки */
+        /* Сами плашки */
         .race-item {
             background: #f8f9fa;
             border: 1px solid #ddd;
@@ -49,19 +44,22 @@
             align-items: center;
             transition: 0.2s;
         }
+        
         .race-item:hover {
             border-color: #2980b9;
             background: #fff;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
+
         .race-name {
             font-weight: 600;
             font-size: 0.95em;
             color: #2c3e50;
-            white-space: nowrap;
+            white-space: nowrap; /* Запрет переноса названия */
             overflow: hidden;
-            text-overflow: ellipsis;
+            text-overflow: ellipsis; /* Троеточие, если не влезает */
         }
+
         .race-abbr {
             background: #2c3e50;
             color: white;
@@ -73,21 +71,23 @@
             margin-left: 8px;
         }
         
-        /* Отступ перед списком народов */
+        /* Отступ перед заголовком "Список народов" */
         .content h2 {
-            margin-top: 2em;
+            margin-top: 1.5em;
             margin-bottom: 0.5em;
         }
     </style>
 </head>
 <body>
 
+    <!-- Левое меню -->
     <div id="sidebar"></div>
 
+    <!-- Основной контент -->
     <div class="content">
         <h1>Народы</h1>
         
-        <!-- Вводный текст -->
+        <!-- Текст статьи -->
         <div class="intro-text">
             <p>Народы в ролевой игре Pathfinder — от крепких дварфов до благородных эльфов — это пестрая смесь культур, нравов, обличий и размеров. Следующий шаг в создании вашего персонажа после определения значения базовых характеристик — выбор народа, к которому он относится.</p>
             <p>Выбор народа, к которому относится ваш персонаж, — одно из важнейших решений, принимаемых вами при его создании. По мере роста могущества персонажа вы можете разнообразить его способности, добавляя уровни новых классов, дополнительные черты и умения. Но изменить народ, к которому относится герой, вы не сможете (если только в ход не пойдет какая-нибудь необычная магия вроде реинкарнации).</p>
@@ -99,13 +99,14 @@
 
         <h2>Список народов</h2>
         <input type="text" id="search" placeholder="Поиск по названию...">
-        <div id="count"></div>
+        <div id="count" style="margin-bottom: 1em; color: #666; font-size: 0.9em;"></div>
         
         <div id="list" class="race-grid">
             <p>Загрузка...</p>
         </div>
     </div>
 
+    <!-- Скрипты -->
     <script src="nav.js"></script>
 
     <script>
@@ -132,6 +133,7 @@
                 return;
             }
 
+            // Выводим только русское название и бейдж
             listEl.innerHTML = filteredItems.map(f => {
                 const title = f.name_ru || f.name_en || 'Без названия';
                 const sourceBadge = f.source ? `<span class="race-abbr">${f.source}</span>` : '';
