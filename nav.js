@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function() {
             <a href="index.html">Главная</a>
             <a href="feats.html">Черты</a>
             <a href="traits.html">Штрихи</a>
+            <a href="spells.html">Заклинания</a>
             <a href="license.html">Лицензия OGL</a>
         `;
     }
