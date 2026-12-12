@@ -164,11 +164,76 @@ body {
 /* ==========================================================================
    8. НАРОДЫ (races.html)
    ========================================================================== */
-.race-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.race-item { background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: space-between; transition: 0.2s; text-decoration: none; }
-.race-item:hover { border-color: #2980b9; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-.race-name { font-weight: 600; font-size: 0.9em; color: #2c3e50; white-space: nowrap; }
-.race-abbr { background: #2c3e50; color: white; padding: 2px 5px; border-radius: 4px; font-size: 0.7em; font-weight: bold; flex-shrink: 0; margin-left: 8px; }
+.race-list { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-top: 10px; 
+}
+
+/* Базовые стили для всех плашек */
+.race-item { 
+    border-radius: 6px; 
+    padding: 6px 10px; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    transition: 0.2s; 
+    text-decoration: none;
+    border: 1px solid #ddd;
+}
+
+.race-name { 
+    font-weight: 600; 
+    font-size: 0.9em; 
+    white-space: nowrap; 
+}
+
+.race-abbr { 
+    padding: 2px 5px; 
+    border-radius: 4px; 
+    font-size: 0.7em; 
+    font-weight: bold; 
+    flex-shrink: 0; 
+    margin-left: 8px; 
+}
+
+/* --- СИНИЕ (КЛИКАБЕЛЬНЫЕ) --- */
+.race-item.available {
+    background: #2980b9;
+    border-color: #2980b9;
+    color: white;
+    cursor: pointer;
+}
+.race-item.available:hover {
+    background: #1c5980;
+    border-color: #1c5980;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+.race-item.available .race-name {
+    color: white;
+}
+.race-item.available .race-abbr {
+    background: white;
+    color: #2980b9;
+}
+
+/* --- СЕРЫЕ (НЕКЛИКАБЕЛЬНЫЕ) --- */
+.race-item.unavailable {
+    background: #f4f4f4;
+    border-color: #e0e0e0;
+    color: #888;
+    cursor: default;
+    opacity: 0.7;
+}
+.race-item.unavailable .race-name {
+    color: #888;
+}
+.race-item.unavailable .race-abbr {
+    background: #ccc;
+    color: #fff;
+}
 
 /* ==========================================================================
    9. КАРТОЧКА НАРОДА (race.html)
