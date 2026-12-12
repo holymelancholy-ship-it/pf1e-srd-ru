@@ -193,3 +193,34 @@ body {
 }
 .names-block { background: #f4f6f8; padding: 0.6em 1em; border-radius: 6px; margin-top: 0.5em; margin-bottom: 1em; }
 .names-block p { margin: 0.1em 0; }
+
+
+
+
+/* Глобальный поиск в сайдбаре */
+.global-search-box {
+    margin-bottom: 15px;
+}
+
+#global-search-input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95em;
+    border: none;
+    border-radius: 4px;
+    background: #1a252f;
+    color: white;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+#global-search-input::placeholder {
+    color: #7f8c8d;
+}
+
+#global-search-input:focus {
+    outline: none;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
