@@ -1,0 +1,36 @@
+name: Update Races Manifest
+
+on:
+  push:
+    paths:
+      - 'data/races/**.json' # Запускать, если добавляются/меняются файлы рас
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Generate Manifest
+        run: |
+          python -c "
+import os, json
+races_dir = 'data/races'
+files = [f.replace('.json', '') for f in os.listdir(races_dir) if f.endswith('.json')]
+with open('data/races_manifest.json', 'w', encoding='utf-8') as f:
+    json.dump(files, f, indent=2)
+          "
+
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/races_manifest.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update races manifest"
+          git push
