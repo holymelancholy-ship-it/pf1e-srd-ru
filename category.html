@@ -27,7 +27,7 @@
 
     <script src="nav.js"></script>
 
-        <script>
+    <script>
         const urlParams = new URLSearchParams(window.location.search);
         const categoryType = urlParams.get('type');
         
@@ -44,15 +44,16 @@
 
             Promise.all([
                 fetch('data/books.json').then(r => r.json()).catch(() => ({})),
-                fetch('data/races.json').then(r => r.json()).catch(() => ({})),
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
-                fetch('data/spells.json').then(r => r.json()).catch(() => [])
-            ]).then(([booksData,races, feats, traits, spells]) => {
+                fetch('data/spells.json').then(r => r.json()).catch(() => []),
+                fetch('data/races.json').then(r => r.json()).catch(() => []) // ДОБАВЛЕНО
+            ]).then(([booksData, feats, traits, spells, races]) => {
                 
                 const categoryBooks = booksData[categoryType] || [];
                 
-                const allTranslatedData = [...races, ...feats, ...traits, ...spells];
+                // Собираем источники из переводов
+                const allTranslatedData = [...feats, ...traits, ...spells];
                 const translatedSources = new Set();
                 allTranslatedData.forEach(item => {
                     if (item.source) translatedSources.add(item.source);
@@ -60,43 +61,50 @@
 
                 const activeBooks = [];
                 categoryBooks.forEach(book => {
-                    // Ищем книгу по английскому названию в источниках переводов
+                    // Проверка на текстовое совпадение (для черт, заклинаний)
                     const hasTranslation = Array.from(translatedSources).some(source => 
                         source.toLowerCase().includes(book.title.toLowerCase())
                     );
-                    if (hasTranslation) {
+                    
+                    // Проверка на совпадение аббревиатуры (для народов, где source: "CR")
+                    const hasRaceTranslation = races.some(race => race.source === book.abbr);
+
+                    if (hasTranslation || hasRaceTranslation) {
                         activeBooks.push(book);
                     }
                 });
 
-                // Функция для красивого вывода названия в одну строку
-                const formatTitle = (book) => {
-                    if (book.name_ru && book.name_ru.trim() !== "") {
-                        return `${book.name_ru} <span style="font-size: 0.85em; opacity: 0.7; font-style: italic; font-weight: normal; white-space: nowrap;">(${book.title})</span>`;
-                    }
-                    return book.title;
-                };
-
-                // Отрисовка активных книг (доступные переводы)
                 if (activeBooks.length > 0) {
-                    activeBooksEl.innerHTML = activeBooks.map(book => `
-                        <a href="book.html?book=${encodeURIComponent(book.title)}&name_ru=${encodeURIComponent(book.name_ru || '')}" class="active-book-card">
-                            <span style="display: flex; align-items: center; gap: 5px;">${formatTitle(book)}</span>
-                            <span class="abbr-badge" style="background:#fff; color:#2980b9; margin-left: 10px;">${book.abbr}</span>
+                    activeBooksEl.innerHTML = activeBooks.map(book => {
+                        const displayName = book.name_ru || book.title;
+                        // Передаем abbr для фильтрации народов
+                        return `
+                        <a href="book.html?book=${encodeURIComponent(book.title)}&name_ru=${encodeURIComponent(displayName)}&abbr=${book.abbr}" class="active-book-card">
+                            <div style="display:flex; flex-direction:column; text-align: left;">
+                                <span style="font-size:1.1em;">${displayName}</span>
+                                <span style="font-size:0.8em; opacity:0.8;">${book.title}</span>
+                            </div>
+                            <span class="abbr-badge" style="background:#fff; color:#2980b9; margin-left:10px;">${book.abbr}</span>
                         </a>
-                    `).join('');
+                        `;
+                    }).join('');
                 } else {
                     activeBooksEl.innerHTML = '<p>В этой категории пока нет переведенных книг.</p>';
                 }
 
-                // Отрисовка всех книг серии
                 if (categoryBooks.length > 0) {
-                    allBooksEl.innerHTML = categoryBooks.map(book => `
-                        <div class="all-book-item" style="display: flex; justify-content: space-between; align-items: center; gap: 15px;">
-                            <span style="display: flex; align-items: center; gap: 5px;">${formatTitle(book)}</span>
+                    allBooksEl.innerHTML = categoryBooks.map(book => {
+                        const displayName = book.name_ru || book.title;
+                        return `
+                        <div class="all-book-item">
+                            <div style="display:flex; flex-direction:column;">
+                                <span style="font-weight: 500;">${displayName}</span>
+                                ${book.name_ru ? `<span style="font-size:0.8em; color:#888;">${book.title}</span>` : ''}
+                            </div>
                             <span class="abbr-badge">${book.abbr}</span>
                         </div>
-                    `).join('');
+                        `;
+                    }).join('');
                 } else {
                     allBooksEl.innerHTML = '<p>Книги этой категории не найдены в базе.</p>';
                 }
