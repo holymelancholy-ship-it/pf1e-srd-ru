@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск — Pathfinder 1e</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar"></div>
+
+    <div class="content">
+        <h1>Результаты поиска</h1>
+        
+        <div id="search-header" style="margin-bottom: 2em; font-size: 1.1em;">
+            Поиск по запросу: <strong id="query-display">...</strong>
+        </div>
+
+        <div id="list" class="error">Загрузка данных для поиска...</div>
+    </div>
+
+    <script src="nav.js"></script>
+    <script src="cards.js"></script>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q');
+        
+        const listEl = document.getElementById('list');
+        const queryDisplay = document.getElementById('query-display');
+
+        if (!query || query.trim() === '') {
+            queryDisplay.textContent = "(пусто)";
+            listEl.innerHTML = '<p>Введите запрос в строку поиска в левом меню.</p>';
+        } else {
+            queryDisplay.textContent = query;
+            
+            // Загружаем все базы данных параллельно
+            Promise.all([
+                fetch('data/feats.json').then(r => r.json()).catch(() => []),
+                fetch('data/traits.json').then(r => r.json()).catch(() => []),
+                fetch('data/spells.json').then(r => r.json()).catch(() => []),
+                fetch('data/races.json').then(r => r.json()).catch(() => [])
+            ]).then(([feats, traits, spells, races]) => {
+                
+                const q = query.toLowerCase();
+                let resultsHtml = '';
+                let totalFound = 0;
+
+                // Функция для проверки совпадений
+                const matches = (item, fields) => {
+                    return fields.some(field => 
+                        item[field] && String(item[field]).toLowerCase().includes(q)
+                    );
+                };
+
+                // 1. Ищем в Народах
+                const foundRaces = races.filter(r => matches(r, ['name_ru', 'name_en', 'description', 'society', 'relations']));
+                if (foundRaces.length > 0) {
+                    totalFound += foundRaces.length;
+                    resultsHtml += `<h2 style="margin-top:1.5em; color:#2980b9;">Народы (${foundRaces.length})</h2>`;
+                    resultsHtml += `<div class="race-list">` + foundRaces.map(createRaceCard).join('') + `</div>`;
+                }
+
+                // 2. Ищем в Чертах
+                const foundFeats = feats.filter(f => matches(f, ['name_ru', 'name_en', 'description', 'benefit', 'type']));
+                if (foundFeats.length > 0) {
+                    totalFound += foundFeats.length;
+                    resultsHtml += `<h2 style="margin-top:1.5em; color:#2980b9;">Черты (${foundFeats.length})</h2>`;
+                    resultsHtml += foundFeats.map(createFeatCard).join('');
+                }
+
+                // 3. Ищем в Штрихах
+                const foundTraits = traits.filter(t => matches(t, ['name_ru', 'name_en', 'description', 'benefit', 'type']));
+                if (foundTraits.length > 0) {
+                    totalFound += foundTraits.length;
+                    resultsHtml += `<h2 style="margin-top:1.5em; color:#2980b9;">Штрихи (${foundTraits.length})</h2>`;
+                    resultsHtml += foundTraits.map(createTraitCard).join('');
+                }
+
+                // 4. Ищем в Заклинаниях
+                const foundSpells = spells.filter(s => matches(s, ['name_ru', 'name_en', 'description', 'school', 'circle']));
+                if (foundSpells.length > 0) {
+                    totalFound += foundSpells.length;
+                    resultsHtml += `<h2 style="margin-top:1.5em; color:#2980b9;">Заклинания (${foundSpells.length})</h2>`;
+                    resultsHtml += foundSpells.map(createSpellCard).join('');
+                }
+
+                // Вывод результатов
+                if (totalFound === 0) {
+                    listEl.innerHTML = `<p>По запросу «${query}» ничего не найдено.</p>`;
+                    listEl.classList.remove('error');
+                } else {
+                    listEl.innerHTML = resultsHtml;
+                    listEl.classList.remove('error');
+                }
+            }).catch(err => {
+                listEl.innerHTML = `<p class="error">Ошибка при загрузке данных: ${err.message}</p>`;
+            });
+        }
+    </script>
+</body>
+</html>
