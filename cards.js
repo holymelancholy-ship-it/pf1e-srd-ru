@@ -13,87 +13,37 @@ function formatDescription(text) {
     return html;
 }
 
-// --- СЛОВАРЬ ДОСТУПНЫХ РАС (для ссылок) ---
-const availableRaces = {
-   // Core Rulebook (CR)
-"Гном": "gnome",
-"Дварф": "dwarf",
-"Полуорк": "half-orc",
-"Полурослик": "halfling",
-"Полуэльф": "half-elf",
-"Человек": "human",
-"Эльф": "elf",
+function formatTranslator(t) {
+    if (!t) return 'Не установлен';
+    if (Array.isArray(t) && t.length > 0) return t.join(', ');
+    if (typeof t === 'string' && t.trim() !== '') return t;
+    return 'Не установлен';
+}
 
-// Advanced Race Guide (ARG)
-"Аасимар": "aasimar",
-"Африт": "ifrit",
-"Вишканья": "vishkanya",
-"Дампир": "dhampir",
-"Кицунэ": "kitsune",
-"Кошколюд": "catfolk",
-"Крысолюд": "ratfolk",
-"Ореад": "oread",
-"Сильф": "sylph",
-"Сули": "suli",
-"Ундина": "undine",
-"Фетчлинг": "fetchling",
+// --- АВТОМАТИЧЕСКИЙ МАНИФЕСТ ---
+let availableRacesManifest = [];
 
-// Bestiary 1 (B1)
-"Высокорожденный дроу": "drow-noble",
-"Гоблин": "goblin",
-"Двергар": "duergar",
-"Дроу": "drow",
-"Кобольд": "kobold",
-"Мерфолк": "merfolk",
-"Орк": "orc",
-"Свирфнеблин": "svirfneblin",
-"Тифлинг": "tiefling",
-"Тэнгу": "tengu",
-"Хобгоблин": "hobgoblin",
+// Запускаем загрузку манифеста сразу
+let manifestLoaded = fetch('data/races_manifest.json')
+    .then(r => r.ok ? r.json() : [])
+    .then(data => { availableRacesManifest = data; })
+    .catch(() => { availableRacesManifest = []; });
 
-// Bestiary 2 (B2)
-"Гриппли": "grippli",
-
-// Bestiary 3 (B3)
-"Ванара": "vanara",
-
-// Bestiary 4 (B4)
-"Ваянг": "wayang",
-"Виваран": "wyvaran",
-"Вирвуд": "wyrwood",
-"Касатха": "kasatha",
-"Нагаджи": "nagaji",
-"Подменыш": "changeling",
-"Самсаран": "samsaran",
-"Трокс": "trox",
-
-// Bestiary 5 (B5)
-"Андройд": "android",
-"Астомой": "astomoi",
-"Глубинный гибрид": "deep-one-hybrid",
-"Калиньи": "caligni",
-"Шабти": "shabti",
-"Шкурокожий": "skinwalker",
-
-// Bestiary 6 (B6)
-"Мунаври": "munavri",
-"Обезьяна-гоблин": "monkey-goblin",
-
-// Inner Sea World Guide (ISWG)
-"Рыболюд": "gillman",
-"Стрикс": "strix",
-
-// Planar Adventures (PA)
-"Афорит": "aphorite",
-"Ганзи": "ganzi",
-"Сумеречный странник": "duskwalker",
-
-// Ultimate Wilderness (UW)
-"Гатлейн": "gathlain",
-"Горан": "ghoran",
-"Лиановый леший": "vine-leshy"
-
-};
+// Превращаем "Half-Elf" в "halfElf" (чтобы совпадало с названиями файлов)
+function normalizeRaceName(name) {
+    if (!name) return '';
+    let parts = name.split(/[^a-zA-Z0-9]+/);
+    let result = '';
+    for (let i = 0; i < parts.length; i++) {
+        if (!parts[i]) continue;
+        if (i === 0) {
+            result += parts[i].toLowerCase();
+        } else {
+            result += parts[i].charAt(0).toUpperCase() + parts[i].slice(1).toLowerCase();
+        }
+    }
+    return result;
+}
 
 // --- ГЕНЕРАТОРЫ КАРТОЧЕК ---
 
@@ -166,18 +116,11 @@ function createRaceCard(r) {
     const sourceBadge = r.source ? `<span class="race-abbr">${r.source}</span>` : '';
     let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
     
-    // Если раса есть в словаре доступных, делаем её синей и кликабельной
-    if (availableRaces[title]) {
-        return `<a href="race.html?race=${availableRaces[title]}" class="race-item available">${innerHtml}</a>`;
-    }
+    const normalized = normalizeRaceName(r.name_en);
+    const isAvailable = availableRacesManifest.includes(normalized);
     
-    // Если нет — делаем серой и некликабельной
+    if (isAvailable) {
+        return `<a href="race.html?race=${normalized}" class="race-item available">${innerHtml}</a>`;
+    }
     return `<div class="race-item unavailable">${innerHtml}</div>`;
-}
-
-function formatTranslator(t) {
-    if (!t) return 'Не установлен';
-    if (Array.isArray(t) && t.length > 0) return t.join(', ');
-    if (typeof t === 'string' && t.trim() !== '') return t;
-    return 'Не установлен';
 }
