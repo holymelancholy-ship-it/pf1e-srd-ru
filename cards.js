@@ -13,35 +13,39 @@ function formatDescription(text) {
     return html;
 }
 
+// --- СЛОВАРЬ ДОСТУПНЫХ РАС (для ссылок) ---
+const availableRaces = {
+    "Дварф": "dwarf", "Эльф": "elf", "Гном": "gnome", "Полурослик": "halfling", 
+    "Полуэльф": "halfElf", "Полуорк": "halfOrc", "Человек": "human",
+    "Дампир": "dhampir", "Подменыш": "changeling", "Ваянг": "wayang", 
+    "Кобольд": "kobold", "Глубинный гибрид": "deepOneHybrid", "Самсаран": "samsaran",
+    "Аасимар": "aasimar", "Андроид": "android", "Астомой": "astomoi", 
+    "Афорит": "aphorite", "Африт": "ifrit", "Ванара": "vanara", 
+    "Виваран": "wyvaran", "Вирвуд": "wyrwood", "Вишканья": "vishkanya", 
+    "Высокорожденный дроу": "drowNoble", "Ганзи": "ganzi", "Гатлейн": "gathlain", 
+    "Гоблин": "goblin", "Горан": "ghoran", "Гриппли": "grippli", 
+    "Двергар": "duergar", "Дроу": "drow", "Калиньи": "caligni", 
+    "Касатха": "kasatha", "Кицунэ": "kitsune", "Кошколюд": "catfolk", 
+    "Крысолюд": "ratfolk", "Лиановый леший": "vineLeshy", "Мерфолк": "merfolk", 
+    "Мунаври": "munavri", "Нагаджи": "nagaji", "Обезьяна-гоблин": "monkeyGoblin", 
+    "Ореад": "oread", "Орк": "orc", "Рыболюд": "gillman", 
+    "Свирфнеблин": "svirfneblin", "Сильф": "sylph", "Стрикс": "strix", 
+    "Сули": "suli", "Сумеречный странник": "duskwalker", "Тифлинг": "tiefling", 
+    "Трокс": "trox", "Тэнгу": "tengu", "Ундина": "undine", 
+    "Фетчлинг": "fetchling", "Хобгоблин": "hobgoblin", "Шабти": "shabti", 
+    "Шкурокожий": "skinwalker"
+};
+
 // --- ГЕНЕРАТОРЫ КАРТОЧЕК ---
-
-function formatTranslator(t) {
-    if (!t) return 'Не установлен';
-    if (Array.isArray(t) && t.length > 0) return t.join(', ');
-    if (typeof t === 'string' && t.trim() !== '') return t;
-    return 'Не установлен';
-}
-
-function createRaceCard(f) {
-    const title = f.name_ru || f.name_en || 'Без названия';
-    const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-
-    return `<div class="feat">
-        <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}${normal}${special}
-        <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
-    </div>`;
-}
 
 function createFeatCard(f) {
     const title = f.name_ru || f.name_en || 'Без названия';
     const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-    
     const metaParts = [];
     if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
     if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
     const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
-
-    const prereq = f.prerequisites ? `<p><span class="label">Требования:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
+    const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
     const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
     const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
     const normal = f.normal ? `<p><span class="label">Обычно:</span> ${escapeHtml(f.normal)}</p>` : '';
@@ -56,13 +60,11 @@ function createFeatCard(f) {
 function createTraitCard(f) {
     const title = f.name_ru || f.name_en || 'Без названия';
     const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
-    
     const metaParts = [];
     if (f.type) metaParts.push(`<span><b>Тип:</b> ${escapeHtml(f.type)}</span>`);
     if (f.source) metaParts.push(`<span><b>Источник:</b> ${escapeHtml(f.source)}</span>`);
     const meta = metaParts.length ? `<div class="meta">${metaParts.join('')}</div>` : '';
-
-    const prereq = f.prerequisites ? `<p><span class="label">Требования:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
+    const prereq = f.prerequisites ? `<p><span class="label">Предпосылки:</span> ${escapeHtml(f.prerequisites)}</p>` : '';
     const desc = f.description ? `<p>${escapeHtml(f.description)}</p>` : '';
     const benefit = f.benefit ? `<p><span class="label">Преимущество:</span> ${escapeHtml(f.benefit)}</p>` : '';
 
@@ -76,7 +78,6 @@ function createSpellCard(f) {
     const title = f.name_ru || f.name_en || 'Без названия';
     const nameEn = f.name_ru && f.name_en ? ` <span class="name-en">(${escapeHtml(f.name_en)})</span>` : '';
     const levelText = f.level ? ` <span class="spell-level">[Уровень ${escapeHtml(f.level)}]</span>` : '';
-
     let statsHtml = '';
     if (f.casting_time || f.components || f.range || f.target || f.duration || f.saving_throw || f.spell_resistance) {
         statsHtml = `
@@ -90,7 +91,6 @@ function createSpellCard(f) {
             ${f.spell_resistance ? `<div><b>Устойчивость к магии:</b> ${escapeHtml(f.spell_resistance)}</div>` : ''}
         </div>`;
     }
-
     return `<div class="spell-card">
         <h2>${escapeHtml(title)}${nameEn}${levelText}</h2>
         ${f.school ? `<div class="spell-school"><b>Школа:</b> ${escapeHtml(f.school)}</div>` : ''}
@@ -100,4 +100,22 @@ function createSpellCard(f) {
         ${f.source ? `<div class="source-line"><b>Источник:</b> ${escapeHtml(f.source)}</div>` : ''}
         <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
     </div>`;
+}
+
+function createRaceCard(r) {
+    const title = r.name_ru || r.name_en || 'Без названия';
+    const sourceBadge = r.source ? `<span class="race-abbr">${r.source}</span>` : '';
+    let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
+    
+    if (availableRaces[title]) {
+        return `<a href="race.html?race=${availableRaces[title]}" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
+    }
+    return `<div class="race-item">${innerHtml}</div>`;
+}
+
+function formatTranslator(t) {
+    if (!t) return 'Не установлен';
+    if (Array.isArray(t) && t.length > 0) return t.join(', ');
+    if (typeof t === 'string' && t.trim() !== '') return t;
+    return 'Не установлен';
 }
