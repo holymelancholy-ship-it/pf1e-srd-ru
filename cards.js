@@ -22,6 +22,16 @@ function formatTranslator(t) {
     return 'Не установлен';
 }
 
+function createRaceCard(f) {
+    const title = f.name_ru || f.name_en || 'Без названия';
+    const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
+
+    return `<div class="feat">
+        <h2>${escapeHtml(title)}</h2>${nameEn}${meta}${prereq}${desc}${benefit}${normal}${special}
+        <div class="translator-line">Перевод: ${escapeHtml(formatTranslator(f.translator))}</div>
+    </div>`;
+}
+
 function createFeatCard(f) {
     const title = f.name_ru || f.name_en || 'Без названия';
     const nameEn = f.name_ru && f.name_en ? `<div class="name-en">${escapeHtml(f.name_en)}</div>` : '';
