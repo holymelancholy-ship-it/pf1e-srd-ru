@@ -94,10 +94,12 @@
 
         if (bookName) {
             Promise.all([
+                fetch('data/races.json').then(r => r.json()).catch(() => []),
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
                 fetch('data/spells.json').then(r => r.json()).catch(() => [])
-            ]).then(([featsData, traitsData, spellsData]) => {
+            ]).then(([racesData, featsData, traitsData, spellsData]) => {
+                allRaces = Array.isArray(racesData) ? racesData : [];
                 allFeats = Array.isArray(featsData) ? featsData : [];
                 allTraits = Array.isArray(traitsData) ? traitsData : [];
                 allSpells = Array.isArray(spellsData) ? spellsData : [];
