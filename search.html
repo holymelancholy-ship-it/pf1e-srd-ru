@@ -40,7 +40,8 @@
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
                 fetch('data/spells.json').then(r => r.json()).catch(() => []),
-                fetch('data/races.json').then(r => r.json()).catch(() => [])
+                fetch('data/races.json').then(r => r.json()).catch(() => []),
+                manifestLoaded // <--- ДОБАВИТЬ СЮДА
             ]).then(([feats, traits, spells, races]) => {
                 
                 const q = query.toLowerCase();
