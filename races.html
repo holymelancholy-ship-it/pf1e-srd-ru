@@ -48,25 +48,84 @@
 
         // Словарь: Русское название -> Имя файла в папке data/races/ (без .json)
         const availableRaces = {
-            // Core Rulebook (CR)
-            "Дварф": "dwarf",
-            "Эльф": "elf",
+           // Core Rulebook (CR)
             "Гном": "gnome",
+            "Дварф": "dwarf",
+            "Полуорк": "half-orc",
             "Полурослик": "halfling",
-            "Полуэльф": "halfElf",
-            "Полуорк": "halfOrc",
+            "Полуэльф": "half-elf",
             "Человек": "human",
-
-            //Bestiary 1
-            "Орк": "orc",
+            "Эльф": "elf",
             
-            // Дополнительные расы
+            // Advanced Race Guide (ARG)
+            "Аасимар": "aasimar",
+            "Африт": "ifrit",
+            "Вишканья": "vishkanya",
             "Дампир": "dhampir",
-            "Подменыш": "changeling",
-            "Ваянг": "wayang",
+            "Кицунэ": "kitsune",
+            "Кошколюд": "catfolk",
+            "Крысолюд": "ratfolk",
+            "Ореад": "oread",
+            "Сильф": "sylph",
+            "Сули": "suli",
+            "Ундина": "undine",
+            "Фетчлинг": "fetchling",
+            
+            // Bestiary 1 (B1)
+            "Высокорожденный дроу": "drow-noble",
+            "Гоблин": "goblin",
+            "Двергар": "duergar",
+            "Дроу": "drow",
             "Кобольд": "kobold",
-            "Глубинный гибрид": "deepOneHybrid",
-            "Самсаран": "samsaran"
+            "Мерфолк": "merfolk",
+            "Орк": "orc",
+            "Свирфнеблин": "svirfneblin",
+            "Тифлинг": "tiefling",
+            "Тэнгу": "tengu",
+            "Хобгоблин": "hobgoblin",
+            
+            // Bestiary 2 (B2)
+            "Гриппли": "grippli",
+            
+            // Bestiary 3 (B3)
+            "Ванара": "vanara",
+            
+            // Bestiary 4 (B4)
+            "Ваянг": "wayang",
+            "Виваран": "wyvaran",
+            "Вирвуд": "wyrwood",
+            "Касатха": "kasatha",
+            "Нагаджи": "nagaji",
+            "Подменыш": "changeling",
+            "Самсаран": "samsaran",
+            "Трокс": "trox",
+            
+            // Bestiary 5 (B5)
+            "Андройд": "android",
+            "Астомой": "astomoi",
+            "Глубинный гибрид": "deep-one-hybrid",
+            "Калиньи": "caligni",
+            "Шабти": "shabti",
+            "Шкурокожий": "skinwalker",
+            
+            // Bestiary 6 (B6)
+            "Мунаври": "munavri",
+            "Обезьяна-гоблин": "monkey-goblin",
+            
+            // Inner Sea World Guide (ISWG)
+            "Рыболюд": "gillman",
+            "Стрикс": "strix",
+            
+            // Planar Adventures (PA)
+            "Афорит": "aphorite",
+            "Ганзи": "ganzi",
+            "Сумеречный странник": "duskwalker",
+            
+            // Ultimate Wilderness (UW)
+            "Гатлейн": "gathlain",
+            "Горан": "ghoran",
+            "Лиановый леший": "vine-leshy"
+
         };
 
         function render(filter = '') {
