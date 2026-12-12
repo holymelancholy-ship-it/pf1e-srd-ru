@@ -12,28 +12,25 @@
     <div class="content">
         <h1 id="book-title">Загрузка...</h1>
         
-        <!-- Панель вкладок -->
         <div class="tabs" id="tabs">
             <button class="tab-btn active" data-target="all">Все материалы</button>
-            <button class="tab-btn" data-target="races">Народы</button>
             <button class="tab-btn" data-target="feats">Черты</button>
             <button class="tab-btn" data-target="traits">Штрихи</button>
             <button class="tab-btn" data-target="spells">Заклинания</button>
+            <button class="tab-btn" data-target="races">Народы</button> <!-- ДОБАВЛЕНО -->
         </div>
 
-        <!-- Сюда выводится контент -->
         <div id="list" class="error">Загрузка данных...</div>
     </div>
 
     <script src="nav.js"></script>
-
-      <!-- Подключаем генератор карточек -->
     <script src="cards.js"></script>
 
     <script>
-              const urlParams = new URLSearchParams(window.location.search);
-        const bookName = urlParams.get('book'); // Английское название (для фильтрации)
-        const nameRu = urlParams.get('name_ru'); // Русское название
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookName = urlParams.get('book'); 
+        const bookAbbr = urlParams.get('abbr'); // Получаем аббревиатуру (например, "CR")
+        const nameRu = urlParams.get('name_ru'); 
         
         let displayTitle = bookName;
         if (nameRu && nameRu.trim() !== '') {
@@ -44,48 +41,51 @@
         const listEl = document.getElementById('list');
         const tabsEl = document.getElementById('tabs');
 
-        let allRaces = [], allFeats = [], allTraits = [], allSpells = [];
+        let allFeats = [], allTraits = [], allSpells = [], allRaces = [];
         let currentTab = 'all';
 
         function renderContent() {
             if (!bookName) return;
-
-            const fRaces = allRaces.filter(x => x.source && x.source.includes(bookName));
+            
+            // Фильтрация
             const fFeats = allFeats.filter(x => x.source && x.source.includes(bookName));
             const fTraits = allTraits.filter(x => x.source && x.source.includes(bookName));
             const fSpells = allSpells.filter(x => x.source && x.source.includes(bookName));
+            // Народы фильтруем по аббревиатуре (например, source: "CR")
+            const fRaces = allRaces.filter(x => x.source && x.source === bookAbbr);
 
             let html = '';
-            
+
             if (currentTab === 'all' || currentTab === 'races') {
                 if (fRaces.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Народы (${fRaces.length})</h2>`;
-                    html += fRaces.map(createRaceCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                    html += `<div class="race-list">` + fRaces.map(createRaceCard).join('') + `</div>`;
                 }
             }
+
             if (currentTab === 'all' || currentTab === 'feats') {
                 if (fFeats.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Черты (${fFeats.length})</h2>`;
-                    html += fFeats.map(createFeatCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                    html += fFeats.map(createFeatCard).join('');
                 }
             }
 
             if (currentTab === 'all' || currentTab === 'traits') {
                 if (fTraits.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Штрихи (${fTraits.length})</h2>`;
-                    html += fTraits.map(createTraitCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                    html += fTraits.map(createTraitCard).join('');
                 }
             }
 
             if (currentTab === 'all' || currentTab === 'spells') {
                 if (fSpells.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Заклинания (${fSpells.length})</h2>`;
-                    html += fSpells.map(createSpellCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                    html += fSpells.map(createSpellCard).join('');
                 }
             }
 
             if (html === '') {
-                listEl.innerHTML = `<p>В этой книге пока нет переведенных материалов.</p>`;
+                listEl.innerHTML = `<p>В этой книге пока нет переведенных материалов ${currentTab !== 'all' ? 'в этой категории' : ''}.</p>`;
             } else {
                 listEl.innerHTML = html;
                 listEl.classList.remove('error');
@@ -94,19 +94,21 @@
 
         if (bookName) {
             Promise.all([
-                fetch('data/races.json').then(r => r.json()).catch(() => []),
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
-                fetch('data/spells.json').then(r => r.json()).catch(() => [])
-            ]).then(([racesData, featsData, traitsData, spellsData]) => {
-                allRaces = Array.isArray(racesData) ? racesData : [];
+                fetch('data/spells.json').then(r => r.json()).catch(() => []),
+                fetch('data/races.json').then(r => r.json()).catch(() => []) // ДОБАВЛЕНО
+            ]).then(([featsData, traitsData, spellsData, racesData]) => {
                 allFeats = Array.isArray(featsData) ? featsData : [];
                 allTraits = Array.isArray(traitsData) ? traitsData : [];
                 allSpells = Array.isArray(spellsData) ? spellsData : [];
+                allRaces = Array.isArray(racesData) ? racesData : [];
                 renderContent();
             }).catch(err => {
                 listEl.textContent = 'Ошибка загрузки данных: ' + err.message;
             });
+        } else {
+            listEl.textContent = 'Книга не выбрана.';
         }
 
         tabsEl.addEventListener('click', (e) => {
