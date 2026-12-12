@@ -44,13 +44,13 @@
         const listEl = document.getElementById('list');
         const tabsEl = document.getElementById('tabs');
 
-        let allFeats = [], allTraits = [], allSpells = [];
+        let allRaces = [], allFeats = [], allTraits = [], allSpells = [];
         let currentTab = 'all';
 
         function renderContent() {
             if (!bookName) return;
 
-            const fRaces = allFeats.filter(x => x.source && x.source.includes(bookName));
+            const fRaces = allRaces.filter(x => x.source && x.source.includes(bookName));
             const fFeats = allFeats.filter(x => x.source && x.source.includes(bookName));
             const fTraits = allTraits.filter(x => x.source && x.source.includes(bookName));
             const fSpells = allSpells.filter(x => x.source && x.source.includes(bookName));
@@ -60,7 +60,7 @@
             if (currentTab === 'all' || currentTab === 'races') {
                 if (fRaces.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Народы (${fRaces.length})</h2>`;
-                    html += fRaces.map(createFeatCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                    html += fRaces.map(createRaceCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
                 }
             }
             if (currentTab === 'all' || currentTab === 'feats') {
