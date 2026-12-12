@@ -49,13 +49,20 @@
 
         function renderContent() {
             if (!bookName) return;
-            
+
+            const fRaces = allFeats.filter(x => x.source && x.source.includes(bookName));
             const fFeats = allFeats.filter(x => x.source && x.source.includes(bookName));
             const fTraits = allTraits.filter(x => x.source && x.source.includes(bookName));
             const fSpells = allSpells.filter(x => x.source && x.source.includes(bookName));
 
             let html = '';
-
+            
+            if (currentTab === 'all' || currentTab === 'races') {
+                if (fRaces.length > 0) {
+                    html += `<h2 style="margin-top:2em; color:#2c3e50;">Народы (${fRaces.length})</h2>`;
+                    html += fRaces.map(createFeatCard).join(''); // ИСПОЛЬЗУЕМ ОБЩУЮ ФУНКЦИЮ
+                }
+            }
             if (currentTab === 'all' || currentTab === 'feats') {
                 if (fFeats.length > 0) {
                     html += `<h2 style="margin-top:2em; color:#2c3e50;">Черты (${fFeats.length})</h2>`;
