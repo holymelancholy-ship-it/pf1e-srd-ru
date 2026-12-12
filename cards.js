@@ -15,25 +15,84 @@ function formatDescription(text) {
 
 // --- СЛОВАРЬ ДОСТУПНЫХ РАС (для ссылок) ---
 const availableRaces = {
-    "Дварф": "dwarf", "Эльф": "elf", "Гном": "gnome", "Полурослик": "halfling", 
-    "Полуэльф": "halfElf", "Полуорк": "halfOrc", "Человек": "human",
-    "Дампир": "dhampir", "Подменыш": "changeling", "Ваянг": "wayang", 
-    "Кобольд": "kobold", "Глубинный гибрид": "deepOneHybrid", "Самсаран": "samsaran",
-    "Аасимар": "aasimar", "Андроид": "android", "Астомой": "astomoi", 
-    "Афорит": "aphorite", "Африт": "ifrit", "Ванара": "vanara", 
-    "Виваран": "wyvaran", "Вирвуд": "wyrwood", "Вишканья": "vishkanya", 
-    "Высокорожденный дроу": "drowNoble", "Ганзи": "ganzi", "Гатлейн": "gathlain", 
-    "Гоблин": "goblin", "Горан": "ghoran", "Гриппли": "grippli", 
-    "Двергар": "duergar", "Дроу": "drow", "Калиньи": "caligni", 
-    "Касатха": "kasatha", "Кицунэ": "kitsune", "Кошколюд": "catfolk", 
-    "Крысолюд": "ratfolk", "Лиановый леший": "vineLeshy", "Мерфолк": "merfolk", 
-    "Мунаври": "munavri", "Нагаджи": "nagaji", "Обезьяна-гоблин": "monkeyGoblin", 
-    "Ореад": "oread", "Орк": "orc", "Рыболюд": "gillman", 
-    "Свирфнеблин": "svirfneblin", "Сильф": "sylph", "Стрикс": "strix", 
-    "Сули": "suli", "Сумеречный странник": "duskwalker", "Тифлинг": "tiefling", 
-    "Трокс": "trox", "Тэнгу": "tengu", "Ундина": "undine", 
-    "Фетчлинг": "fetchling", "Хобгоблин": "hobgoblin", "Шабти": "shabti", 
-    "Шкурокожий": "skinwalker"
+   // Core Rulebook (CR)
+"Гном": "gnome",
+"Дварф": "dwarf",
+"Полуорк": "half-orc",
+"Полурослик": "halfling",
+"Полуэльф": "half-elf",
+"Человек": "human",
+"Эльф": "elf",
+
+// Advanced Race Guide (ARG)
+"Аасимар": "aasimar",
+"Африт": "ifrit",
+"Вишканья": "vishkanya",
+"Дампир": "dhampir",
+"Кицунэ": "kitsune",
+"Кошколюд": "catfolk",
+"Крысолюд": "ratfolk",
+"Ореад": "oread",
+"Сильф": "sylph",
+"Сули": "suli",
+"Ундина": "undine",
+"Фетчлинг": "fetchling",
+
+// Bestiary 1 (B1)
+"Высокорожденный дроу": "drow-noble",
+"Гоблин": "goblin",
+"Двергар": "duergar",
+"Дроу": "drow",
+"Кобольд": "kobold",
+"Мерфолк": "merfolk",
+"Орк": "orc",
+"Свирфнеблин": "svirfneblin",
+"Тифлинг": "tiefling",
+"Тэнгу": "tengu",
+"Хобгоблин": "hobgoblin",
+
+// Bestiary 2 (B2)
+"Гриппли": "grippli",
+
+// Bestiary 3 (B3)
+"Ванара": "vanara",
+
+// Bestiary 4 (B4)
+"Ваянг": "wayang",
+"Виваран": "wyvaran",
+"Вирвуд": "wyrwood",
+"Касатха": "kasatha",
+"Нагаджи": "nagaji",
+"Подменыш": "changeling",
+"Самсаран": "samsaran",
+"Трокс": "trox",
+
+// Bestiary 5 (B5)
+"Андройд": "android",
+"Астомой": "astomoi",
+"Глубинный гибрид": "deep-one-hybrid",
+"Калиньи": "caligni",
+"Шабти": "shabti",
+"Шкурокожий": "skinwalker",
+
+// Bestiary 6 (B6)
+"Мунаври": "munavri",
+"Обезьяна-гоблин": "monkey-goblin",
+
+// Inner Sea World Guide (ISWG)
+"Рыболюд": "gillman",
+"Стрикс": "strix",
+
+// Planar Adventures (PA)
+"Афорит": "aphorite",
+"Ганзи": "ganzi",
+"Сумеречный странник": "duskwalker",
+
+// Ultimate Wilderness (UW)
+"Гатлейн": "gathlain",
+"Горан": "ghoran",
+"Лиановый леший": "vine-leshy"
+
 };
 
 // --- ГЕНЕРАТОРЫ КАРТОЧЕК ---
@@ -107,10 +166,13 @@ function createRaceCard(r) {
     const sourceBadge = r.source ? `<span class="race-abbr">${r.source}</span>` : '';
     let innerHtml = `<span class="race-name" title="${title}">${title}</span>${sourceBadge}`;
     
+    // Если раса есть в словаре доступных, делаем её синей и кликабельной
     if (availableRaces[title]) {
-        return `<a href="race.html?race=${availableRaces[title]}" class="race-item" style="text-decoration:none;">${innerHtml}</a>`;
+        return `<a href="race.html?race=${availableRaces[title]}" class="race-item available">${innerHtml}</a>`;
     }
-    return `<div class="race-item">${innerHtml}</div>`;
+    
+    // Если нет — делаем серой и некликабельной
+    return `<div class="race-item unavailable">${innerHtml}</div>`;
 }
 
 function formatTranslator(t) {
