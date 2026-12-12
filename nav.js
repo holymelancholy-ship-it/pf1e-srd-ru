@@ -9,6 +9,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     sidebar.innerHTML = `
         <h2>Pathfinder 1e</h2>
+        
+        <!-- Глобальный поиск -->
+        <div class="global-search-box">
+            <input type="text" id="global-search-input" placeholder="Поиск по сайту..." autocomplete="off">
+        </div>
+
         <nav class="side-nav">
             <a href="index.html" ${activeClass('index.html')}>Главная</a>
 
@@ -53,7 +59,6 @@ document.addEventListener("DOMContentLoaded", function() {
                             <a href="#">Зелья</a>
                             <a href="#">Кольца</a>
                             <a href="#">Свитки</a>
-                            <a href="#">Посохи</a>
                             <a href="#">Артефакты</a>
                         </div>
                     </details>
@@ -68,7 +73,6 @@ document.addEventListener("DOMContentLoaded", function() {
                     <a href="#">Создание чудовища</a>
                     <a href="#">Шаблоны</a>
                     <a href="#">Фамильяры</a>
-                    <a href="#">Эйдолоны</a>
                 </div>
             </details>
 
@@ -77,11 +81,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 <summary>Правила</summary>
                 <div class="nested-links">
                     <a href="#">Основные правила</a>
-                    <a href="#">Развитие персонажа</a>
                     <a href="#">Правила боя</a>
                     <a href="#">Ведение игры</a>
-                    <a href="#">Мифичность</a>
-                    <a href="#">Мир (Божества, Планы)</a>
                 </div>
             </details>
 
@@ -89,4 +90,15 @@ document.addEventListener("DOMContentLoaded", function() {
             <a href="license.html" ${activeClass('license.html')}>Лицензия OGL</a>
         </nav>
     `;
+
+    // Логика перенаправления при поиске
+    const searchInput = document.getElementById('global-search-input');
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const query = this.value.trim();
+            if (query) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    });
 });
