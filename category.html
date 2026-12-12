@@ -48,11 +48,11 @@
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
                 fetch('data/spells.json').then(r => r.json()).catch(() => [])
-            ]).then(([booksData, feats, traits, spells]) => {
+            ]).then(([booksData,races, feats, traits, spells]) => {
                 
                 const categoryBooks = booksData[categoryType] || [];
                 
-                const allTranslatedData = [...feats, ...traits, ...spells];
+                const allTranslatedData = [...races, ...feats, ...traits, ...spells];
                 const translatedSources = new Set();
                 allTranslatedData.forEach(item => {
                     if (item.source) translatedSources.add(item.source);
