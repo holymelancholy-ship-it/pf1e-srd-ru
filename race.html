@@ -54,12 +54,26 @@
                         `;
                     }
 
-                    // 3. Стандартные расовые черты
-                    let traitsHtml = (race.traits_standard || []).map(t => `
+                    // 3. Стандартные расовые черты (с поддержкой вложенных опций)
+                    let traitsHtml = (race.traits_standard || []).map(t => {
+                        let optionsHtml = '';
+                        if (t.options && t.options.length > 0) {
+                            optionsHtml = `
+                                <ul class="trait-options-list">
+                                    ${t.options.map(opt => `
+                                        <li class="trait-option">
+                                            <b>${opt.name_ru}</b>${opt.name_en ? ` <span class="name-en">(${opt.name_en})</span>` : ''}${opt.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${opt.source}</span>` : ''}: ${opt.desc}
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            `;
+                        }
+                        return `
                         <div class="trait-item">
                             <b>${t.name_ru}</b>${t.name_en ? ` <span class="name-en">(${t.name_en})</span>` : ''}${t.source ? ` <span class="source-badge" style="font-size:0.7em; padding: 1px 4px; margin-left: 3px;">${t.source}</span>` : ''}: ${t.desc}
-                        </div>
-                    `).join('');
+                            ${optionsHtml}
+                        </div>`;
+                    }).join('');
 
                     // 4. Альтернативные расовые черты
                     let altTraitsHtml = (race.traits_alternate || []).map(t => `
