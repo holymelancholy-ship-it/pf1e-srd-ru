@@ -52,13 +52,13 @@
             listEl.innerHTML = filteredItems.map(createRaceCard).join('');
         }
 
-        fetch('data/races.json')
-            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(data => {
-                races = Array.isArray(data) ? data : Object.values(data);
-                render();
-            })
-            .catch(err => { listEl.innerHTML = `<p class="error">Ошибка загрузки races.json: ${err.message}</p>`; });
+               Promise.all([
+            fetch('data/races.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+            manifestLoaded
+        ]).then(([data]) => {
+            races = Array.isArray(data) ? data : Object.values(data);
+            render();
+        })
 
         searchEl.addEventListener('input', e => render(e.target.value));
     </script>
