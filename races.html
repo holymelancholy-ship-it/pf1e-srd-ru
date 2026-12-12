@@ -18,12 +18,15 @@
             <p>Каждый из описанных народов имеет свой набор особых способностей и модификаторов, которые применяются ко всем его представителям. Это так называемые особенности народа. Каждый народ также имеет набор модификаторов к значениям характеристик, полученных на предыдущем этапе создания вашего героя. Эти модификаторы могут опустить значение характеристики ниже 3 и поднять выше 18, но постарайтесь избегать слишком низких значений: нет более верного способа обеспечить персонажу скорую смерть, чем дать ему Выносливость 3, и нет более быстрого способа довести себя и окружающих до исступления, чем дать ему Харизму 3.</p>
         </div>
 
-        <h2>Список народов</h2>
-        <input type="text" id="search" placeholder="Поиск по названию...">
-        <div id="count">Показано: 0</div>
-        
-        <div id="list" class="race-list">
-            <p>Загрузка...</p>
+   <!-- Блок со списком -->
+        <div style="display: block; width: 100%; clear: both;">
+            <h2>Список народов</h2>
+            <input type="text" id="search" placeholder="Поиск по названию...">
+            <div id="count" style="font-size: 0.85em; color: #777; margin-bottom: 10px;">Показано: 0</div>
+            
+            <div id="list" class="race-list">
+                <p>Загрузка...</p>
+            </div>
         </div>
     </div>
 
@@ -39,7 +42,7 @@
         function render(filter = '') {
             const q = filter.trim().toLowerCase();
             const filteredItems = q
-                ? races.filter(f => (f.name_ru || '').toLowerCase().includes(q) || (f.name_en || '').toLowerCase().includes(q) || (f.source || '').toLowerCase().includes(q))
+                ? races.filter(f => (f.name_ru || '').toLowerCase().includes(q) || (f.name_en || '').toLowerCase().includes(q))
                 : races;
 
             countEl.textContent = `Показано: ${filteredItems.length} из ${races.length}`;
@@ -48,17 +51,21 @@
                 listEl.innerHTML = '<p>Ничего не найдено.</p>';
                 return;
             }
-            // Вызываем общую функцию из cards.js
+            
+            // Отрисовываем карточки
             listEl.innerHTML = filteredItems.map(createRaceCard).join('');
         }
 
-               Promise.all([
-            fetch('data/races.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-            manifestLoaded
+        // Ждем загрузки и races.json, и манифеста
+        Promise.all([
+            fetch('data/races.json').then(r => r.json()),
+            manifestLoaded 
         ]).then(([data]) => {
             races = Array.isArray(data) ? data : Object.values(data);
             render();
-        })
+        }).catch(err => {
+            listEl.innerHTML = `<p class="error">Ошибка: ${err.message}</p>`;
+        });
 
         searchEl.addEventListener('input', e => render(e.target.value));
     </script>
