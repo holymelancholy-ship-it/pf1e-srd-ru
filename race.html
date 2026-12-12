@@ -32,14 +32,14 @@
                     return r.json();
                 })
                 .then(race => {
-                    // 1. Блок лора (используем article-text для красной строки и выравнивания)
+                    // 1. Блок лора (используем textToParagraphs и article-text)
                     let loreHtml = `
                         <div class="article-text">
-                            <h3>Описание</h3><p>${race.description || ''}</p>
-                            <h3>Общество</h3><p>${race.society || ''}</p>
-                            <h3>Отношения</h3><p>${race.relations || ''}</p>
-                            <h3>Мировоззрение и религия</h3><p>${race.alignment_religion || ''}</p>
-                            <h3>Приключения</h3><p>${race.adventures || ''}</p>
+                            <h3>Описание</h3>${textToParagraphs(race.description)}
+                            <h3>Общество</h3>${textToParagraphs(race.society)}
+                            <h3>Отношения</h3>${textToParagraphs(race.relations)}
+                            <h3>Мировоззрение и религия</h3>${textToParagraphs(race.alignment_religion)}
+                            <h3>Приключения</h3>${textToParagraphs(race.adventures)}
                         </div>
                     `;
 
@@ -101,7 +101,7 @@
                         <div class="race-header">
                             <h1>${race.name_ru} <span class="race-name-en">(${race.name_en})</span> <span class="source-badge">${race.source}</span></h1>
                         </div>
-                        ${race.intro ? `<div class="race-intro">${race.intro}</div>` : ''}
+                         ${race.intro ? `<div class="race-intro">${textToParagraphs(race.intro)}</div>` : ''}
 
                         ${loreHtml}
                         ${namesHtml}

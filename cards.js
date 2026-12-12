@@ -124,3 +124,13 @@ function createRaceCard(r) {
     }
     return `<div class="race-item unavailable">${innerHtml}</div>`;
 }
+// Функция для превращения \n в HTML-абзацы
+function textToParagraphs(text) {
+    if (!text) return '';
+    // Разбиваем текст по символу переноса строки
+    return text.split('\n')
+               .map(para => para.trim()) // Убираем пробелы по краям
+               .filter(para => para.length > 0) // Удаляем пустые строки
+               .map(para => `<p>${escapeHtml(para)}</p>`) // Оборачиваем в <p>
+               .join('');
+}
