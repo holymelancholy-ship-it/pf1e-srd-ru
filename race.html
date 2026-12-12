@@ -21,6 +21,23 @@
 
     <!-- Скрипт загрузки данных народа -->
     <script>
+                // --- Вспомогательная функция для абзацев ---
+        function textToParagraphs(text) {
+            if (!text) return '';
+            return text.split('\n')
+                       .map(para => para.trim())
+                       .filter(para => para.length > 0)
+                       .map(para => `<p>${escapeHtml(para)}</p>`)
+                       .join('');
+        }
+        
+        // (Если функции escapeHtml тоже нет на этой странице, добавьте её сюда же)
+        function escapeHtml(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+        // ------------------------------------------
         const urlParams = new URLSearchParams(window.location.search);
         const raceId = urlParams.get('race');
         const contentEl = document.getElementById('race-content');
