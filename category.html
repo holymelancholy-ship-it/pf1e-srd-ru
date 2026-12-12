@@ -44,6 +44,7 @@
 
             Promise.all([
                 fetch('data/books.json').then(r => r.json()).catch(() => ({})),
+                fetch('data/races.json').then(r => r.json()).catch(() => ({})),
                 fetch('data/feats.json').then(r => r.json()).catch(() => []),
                 fetch('data/traits.json').then(r => r.json()).catch(() => []),
                 fetch('data/spells.json').then(r => r.json()).catch(() => [])
